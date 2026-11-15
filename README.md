@@ -31,4 +31,9 @@ KS=release.jks KS_PASS=... ./package.sh   # signed APK
 ```
 `package.sh` needs Java 17+ and two jars in `tools/` (`apktool_3.x.jar`, `apksigner.jar`). The signing keystore is not in this repository; updates install over an existing copy only when signed with the same key.
 
+## Releasing an update
+1. Edit `release/version.json`: raise `version` and `code`, point `url` at the new APK name, list the changes in `notes`.
+2. Run `package.sh` (it stamps the version into the app and the APK).
+3. Commit and push `release/`. Installed apps read `release/version.json` from `main` once a day, or on demand from More > Check for updates, and offer the download.
+
 Display font: Baloo 2 (SIL Open Font License, see `src/baloo2-OFL.txt`).

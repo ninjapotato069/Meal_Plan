@@ -1,11 +1,14 @@
 """Bundle src/ into one offline page: dist/index.html (also copied to android/assets/)."""
-import base64, pathlib, shutil
+import base64, json, pathlib, re, shutil
 root = pathlib.Path(__file__).parent
 src = root / 'src'
 font = base64.b64encode((src / 'baloo2.woff2').read_bytes()).decode()
 css = ("@font-face{font-family:'Baloo 2';font-weight:400 800;font-display:swap;"
        f"src:url(data:font/woff2;base64,{font}) format('woff2')}}\n" + (src / 'style.css').read_text())
-js = '\n'.join((src / f).read_text() for f in ('data.js', 'app.js', 'ui.js'))
+ver = json.loads((root / 'release' / 'version.json').read_text())
+yml = root / 'android' / 'apktool.yml'
+yml.write_text(re.sub(r"versionName: .*", f"versionName: '{ver['version']}'", re.sub(r'versionCode: .*', f"versionCode: {ver['code']}", yml.read_text())))
+js = f"const VERSION='{ver['version']}',BUILD={ver['code']};\n" + '\n'.join((src / f).read_text() for f in ('data.js', 'app.js', 'ui.js'))
 html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">

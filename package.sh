@@ -3,8 +3,8 @@
 # (both ship inside the "mobsf" PyPI wheel under mobsf/StaticAnalyzer/tools/). Signing key: set KS, KS_PASS.
 set -e
 cd "$(dirname "$0")"
-V=$(grep versionName android/apktool.yml | grep -o "[0-9.]*")
 python3 build.py
+V=$(python3 -c "import json;print(json.load(open('release/version.json'))['version'])")
 mkdir -p out release
 java -jar tools/apktool_3*.jar b android -o out/unsigned.apk
 python3 tools/zipalign.py out/unsigned.apk out/aligned.apk

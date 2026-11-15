@@ -1,5 +1,4 @@
 // ---------- v1.1: icons, theme, home, more, pantry, insights, share, welcome flow
-const VERSION='1.1';
 const ICONS={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',basket:'M4 9h16l-1.5 11h-13zM8 9l4-6 4 6',rupee:'M7 4h10M7 8h10M7 4h3a4 4 0 0 1 0 8H7l8 8',more:'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z',
  refresh:'M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4',lock:'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3',check:'M5 12.5l4.5 4.5L19 7.5',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',x:'M6 6l12 12M18 6L6 18',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',
  spark:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',book:'M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10',jar:'M7 4h10v3H7zM6 7h12v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM6 12h12',chart:'M4 20V10M10 20V4M16 20v-7M21 20H3',share:'M12 15V4M8 8l4-4 4 4M5 13v6h14v-6',
@@ -31,7 +30,8 @@ function vHome(){const d=today(),tm=addD(d,1),type=dayType(d),rec=S.days[d]||{},
  else top=`<div class="card"><div class="row"><h3 class="sp" style="margin:0">Today's thali</h3>${type==='vrat'?'<span class="chip w">Vrat</span>':''}<button class="sm" data-a="day" data-d="${d}">Open day</button></div>${thali(d)}
  <div class="mut" style="text-align:center;margin-bottom:8px">Tap a bowl when you've eaten it. Target ${Math.round(T.k)} kcal, ${Math.round(t.p)} of ${Math.round(T.p)} g protein planned.</div>
  ${tpl.slots.map(s=>{const x=rec.meals?.[s.id];return`<div class="ml ${x?.st||''}"><span class="sl">${h(s.name)}${s.time?'<br>'+h(s.time):''}</span><span>${h(mealText(x))}</span></div>`}).join('')}</div>`;
- return top+`<div class="qa"><button data-a="gen">${ic('spark')}Generate plan</button><button data-a="tab" data-v="gro">${ic('basket')}Grocery list</button><button data-a="neworder">${ic('rupee')}Log an order</button></div>
+ const ub=updAvail()&&S.updSkip!==S.upd.code?`<div class="card" style="border-color:var(--haldi);background:var(--haldi2)"><div class="row"><div class="sp"><b>Version ${h(S.upd.version)} is available</b><div class="mut">You have ${VERSION}.</div></div><button class="o sm" data-a="updshow">Update</button></div></div>`:'';
+ return ub+top+`<div class="qa"><button data-a="gen">${ic('spark')}Generate plan</button><button data-a="tab" data-v="gro">${ic('basket')}Grocery list</button><button data-a="neworder">${ic('rupee')}Log an order</button></div>
  ${pr.length?`<div class="card"><h3>Prep tonight for ${WD[wd(tm)]}</h3>${pr.map(([a,b])=>`<div class="li"><div class="ico">${ic('pot')}</div><div class="n">${h(a)}<div class="mut">${h(b)}</div></div></div>`).join('')}</div>`:''}
  <div class="card"><div class="row" style="margin-bottom:8px"><h3 class="sp" style="margin:0">This week</h3><button class="sm" data-a="tab" data-v="cal">Full plan</button></div><div class="wk">${wk.map(x=>`<div class="${x===d?'td ':''}${planned(x)?'pl ':''}" data-a="day" data-d="${x}">${WD[wd(x)]}<b>${pd(x).getDate()}</b></div>`).join('')}</div></div>
  <div class="card"><div class="row"><div class="sp"><h3 style="margin:0">Groceries in ${MON[mo-1]}</h3><div class="mut">${bud?(spent>bud?'Over budget by '+rs(spent-bud):rs(bud-spent)+' left of '+rs(bud)):'Set a weekly budget in Settings to track against it'}</div></div><span class="big">${rs(spent)}</span></div>${bud?`<div class="bar" style="margin-top:10px"><b class="${spent>bud?'o':''}" style="width:${Math.min(100,spent/bud*100)}%"></b></div>`:''}</div>
@@ -43,9 +43,10 @@ function vMore(){const row=(a,v,i,t,sub)=>`<div class="li" data-a="${a}" data-v=
  ${row('pantry','','jar','Pantry staples',S.pantry.length+' item(s) you always have, left off grocery lists')}
  ${row('insights','','chart','Insights','Calories, protein, meals eaten and weight')}
  ${row('shareplan','','share','Share this week\'s plan','Send the menu on WhatsApp or copy it')}
+ ${row('updcheck','','refresh','Check for updates',updAvail()?'Version '+h(S.upd.version)+' is available':'Version '+VERSION+(S.upd?.at?', last checked '+fmtD(S.upd.at):''))}
  ${row('go','set','gear','Settings','City, budget, household, weekly rhythm, meal setups, backup')}</div>
  <div class="card"><div class="row"><div class="ico" style="width:38px;height:38px;border-radius:12px;background:var(--leaf2);color:var(--leaf);display:flex;align-items:center;justify-content:center">${ic('sun')}</div><span class="sp">Appearance</span><select style="width:auto" data-c="theme">${opts([['auto','Match phone'],['light','Light'],['dark','Dark']],S.theme)}</select></div></div>
- <div class="card"><h3>About</h3><div class="mut">ThaliPlan ${VERSION}. Works fully offline; everything is stored on this phone. Calorie, protein and price figures are estimates, not medical or dietetic advice.</div><button class="sm" style="margin-top:10px" data-a="tour">See the welcome screens again</button></div>`}
+ <div class="card"><h3>About</h3><div class="mut">ThaliPlan ${VERSION}. Works offline; everything is stored on this phone. Only the update check uses the internet. Calorie, protein and price figures are estimates, not medical or dietetic advice.</div><label class="ck" style="margin-top:10px"><input type="checkbox" data-c="autoUpd"${S.autoUpd!==false?' checked':''}> Check for updates once a day (needs internet)</label><button class="sm" style="margin-top:6px" data-a="tour">See the welcome screens again</button></div>`}
 function pantrySheet(){return sheet('Pantry staples',`<div class="mut" style="margin:0 4px 8px">Tick what your kitchen always has. Ticked items are left off grocery lists and cost estimates.</div><input placeholder="Search ingredients…" data-i="panq">
  <div class="card" id="panlist" style="margin-top:8px">${Object.values(ING).sort((a,b)=>S.pantry.includes(b.id)-S.pantry.includes(a.id)||a.cat-b.cat||a.name.localeCompare(b.name)).map(i=>`<label class="li ck" style="margin:0" data-n="${h(i.name.toLowerCase())}"><input type="checkbox" data-c="pantry" data-id="${i.id}"${S.pantry.includes(i.id)?' checked':''}><span class="n">${h(i.name)}<span class="mut"> ${CATS[i.cat]}</span></span></label>`).join('')}</div>`)}
 function insightsSheet(){const T=hhT(),t=today(),days=[...Array(14)].map((_,i)=>addD(t,i-13)),data=days.map(d=>tot(S.days[d]?.meals)),mx=Math.max(T.k*1.15,...data.map(x=>x.k));
@@ -58,6 +59,19 @@ function insightsSheet(){const T=hhT(),t=today(),days=[...Array(14)].map((_,i)=>
  <div class="card"><h3>Weight</h3>${last?`<div><span class="big">${last.w} kg</span> <span class="mut">on ${fmtD(last.d)}${ws.length>1?', '+((last.w-ws[0].w)>0?'+':'')+(last.w-ws[0].w).toFixed(1)+' kg since '+fmtD(ws[0].d):''}</span></div>`:'<div class="mut">Log your weight now and then to see the trend next to your plan.</div>'}${wl}
  <div class="row" style="margin-top:10px"><input type="number" step="0.1" id="wv" placeholder="Today's weight (kg)" class="sp" style="width:auto"><button class="p" data-a="addweight">Save</button></div></div>`)}
 function shareSheet(){const m=monday(S.ui.cur);return sheet('Share plan',`<div class="card"><textarea id="ex" rows="16" readonly>${h(planText(m,addD(m,6)))}</textarea><div class="row" style="margin-top:10px"><button class="p sp" data-a="washare">Send on WhatsApp</button><button class="sp" data-a="excopy">Copy</button></div></div>`)}
+
+// ---------- in-app update check (reads release/version.json from the GitHub repo)
+const UPDATE_URL='https://raw.githubusercontent.com/ninjapotato069/Meal_Plan/main/release/version.json';
+const UPDATE_OK=/^https:\/\/(github\.com|raw\.githubusercontent\.com)\/ninjapotato069\/Meal_Plan\//i;
+const updAvail=()=>S.upd&&+S.upd.code>BUILD&&UPDATE_OK.test(S.upd.url||'');
+async function checkUpdate(manual){try{const r=await fetch(UPDATE_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+  S.upd={at:today(),code:+j.code||0,version:String(j.version||''),url:String(j.url||''),notes:Array.isArray(j.notes)?j.notes.slice(0,8).map(String):[]};save();
+  if(updAvail()){if(manual)openSheet(updateSheet);else if(!sheetFn)renderTab()}else if(manual){toast('You have the latest version');renderTab()}}
+ catch(e){if(manual)toast('Could not check. Are you online?')}}
+function updateSheet(){const u=S.upd||{};return sheet('Update available',`<div class="card"><div><span class="big">Version ${h(u.version)}</span></div><div class="mut">You have ${VERSION}.</div>
+ ${u.notes.length?`<div style="margin-top:10px">${u.notes.map(n=>`<div class="ml"><span>${ic('check','s')}</span><span>${h(n)}</span></div>`).join('')}</div>`:''}
+ <button class="p w" style="margin-top:14px;min-height:48px" data-a="upddl">Download update</button><button class="w" style="margin-top:8px" data-a="updskip">Skip this version</button></div>
+ <div class="card"><h3>How to install</h3><div class="ml"><span class="sl" style="flex-basis:20px">1</span><span>Your browser opens and downloads the APK file.</span></div><div class="ml"><span class="sl" style="flex-basis:20px">2</span><span>Open the downloaded file and tap Update. Allow installs from your browser if Android asks.</span></div><div class="ml"><span class="sl" style="flex-basis:20px">3</span><span>Your plans, orders and settings stay as they are.</span></div></div>`)}
 
 // ---------- welcome flow
 let W=0;
@@ -92,6 +106,9 @@ Object.assign(A,{
  addweight:()=>{const w=+$('#wv').value;if(!(w>20&&w<300))return toast('Enter a weight in kg');S.weights=S.weights.filter(x=>x.d!==today());S.weights.push({d:today(),w});refresh()},
  repeat:()=>{const m=monday(S.ui.cur);let n=0;for(let i=0;i<7;i++){const src=S.days[addD(m,i-7)];if(src&&src.meals){const c=JSON.parse(JSON.stringify(src));Object.values(c.meals).forEach(x=>delete x.st);S.days[addD(m,i)]=c;n++}}toast(n?'Copied '+n+' day(s) from last week':'Last week has no plan to copy');refresh()},
  tour:()=>{W=0;showIntro()},
+ updcheck:()=>{toast('Checking…');checkUpdate(true)},updshow:()=>openSheet(updateSheet),
+ upddl:()=>{if(updAvail())location.href=S.upd.url},
+ updskip:()=>{S.updSkip=S.upd.code;save();closeSheet()},
  iskip:()=>endIntro(false),
  iback:()=>{W=Math.max(0,W-1);showIntro()},
  inext:()=>{const m=S.members[0];
@@ -110,3 +127,4 @@ function renderTab(){const k=tab(),sub=SUB[k],t=TABS.find(x=>x[0]===k)||(sub?TAB
  $('nav').innerHTML=TABS.map(x=>`<a data-a="tab" data-v="${x[0]}" class="${x===t?'on':''}">${ic(x[1])}${x[2]}</a>`).join('');
  $('#hdr').innerHTML=sub?`<button class="back" data-a="hback" aria-label="Back">${ic('back')}</button><h1>${sub[0]}</h1>`:`<h1>${TTL[t[0]]}</h1>${t[0]==='home'?`<span class="dt">${fmtD(today())}, ${h(S.city)}</span>`:''}`}
 load();buildData();if(location.hash.endsWith('/s'))location.replace('#'+tab());renderTab();if(!S.onb)showIntro();
+if(S.autoUpd!==false&&S.upd?.at!==today())setTimeout(()=>checkUpdate(false),1500);
