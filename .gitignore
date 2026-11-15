@@ -1,0 +1,8 @@
+out/
+dist/
+android/build/
+android/assets/
+tools/*.jar
+*.jks
+__pycache__/
+*.idsig
