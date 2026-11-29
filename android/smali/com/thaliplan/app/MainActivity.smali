@@ -22,6 +22,11 @@
     invoke-virtual {v1, v2}, Landroid/webkit/WebSettings;->setJavaScriptEnabled(Z)V
     invoke-virtual {v1, v2}, Landroid/webkit/WebSettings;->setDomStorageEnabled(Z)V
     invoke-virtual {v1, v2}, Landroid/webkit/WebSettings;->setDatabaseEnabled(Z)V
+    :try_start_b
+    invoke-static {p0, v0}, Lcom/thaliplan/app/Bridge;->attach(Landroid/app/Activity;Landroid/webkit/WebView;)V
+    :try_end_b
+    .catch Ljava/lang/Throwable; {:try_start_b .. :try_end_b} :catch_b
+    :after_b
     new-instance v1, Lcom/thaliplan/app/Client;
     invoke-direct {v1, p0}, Lcom/thaliplan/app/Client;-><init>(Landroid/app/Activity;)V
     invoke-virtual {v0, v1}, Landroid/webkit/WebView;->setWebViewClient(Landroid/webkit/WebViewClient;)V
@@ -29,6 +34,9 @@
     const-string v1, "file:///android_asset/index.html"
     invoke-virtual {v0, v1}, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V
     return-void
+    :catch_b
+    move-exception v1
+    goto :after_b
 .end method
 
 .method public onBackPressed()V

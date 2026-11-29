@@ -1,130 +1,190 @@
-// ---------- v1.1: icons, theme, home, more, pantry, insights, share, welcome flow
-const ICONS={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',basket:'M4 9h16l-1.5 11h-13zM8 9l4-6 4 6',rupee:'M7 4h10M7 8h10M7 4h3a4 4 0 0 1 0 8H7l8 8',more:'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z',
- refresh:'M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4',lock:'M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3',check:'M5 12.5l4.5 4.5L19 7.5',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',x:'M6 6l12 12M18 6L6 18',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',
+// ---------- icons
+const ICONS={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',basket:'M4 9h16l-1.5 11h-13zM8 9l4-6 4 6',rupee:'M7 4h10M7 8h10M7 4h3a4 4 0 0 1 0 8H7l8 8',grid:'M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z',
+ refresh:'M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4',pin:'M9 3h6l-1 6 3 3H7l3-3zM12 12v8',check:'M5 12.5l4.5 4.5L19 7.5',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',x:'M6 6l12 12M18 6L6 18',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',down:'M6 9l6 6 6-6',
  spark:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',book:'M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10',jar:'M7 4h10v3H7zM6 7h12v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM6 12h12',chart:'M4 20V10M10 20V4M16 20v-7M21 20H3',share:'M12 15V4M8 8l4-4 4 4M5 13v6h14v-6',
- gear:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5',pot:'M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6c0-1.5 1.5-1.5 1.5-3M14 6c0-1.5 1.5-1.5 1.5-3'};
-const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
+ gear:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5',pot:'M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6c0-1.5 1.5-1.5 1.5-3M14 6c0-1.5 1.5-1.5 1.5-3',
+ heart:'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',dots:'M6 12h.01M12 12h.01M18 12h.01',plus:'M12 5v14M5 12h14',minus:'M5 12h14',search:'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.5-4.5',
+ copy:'M9 9h11v11H9zM5 15V4h11',image:'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15 9h.01',cart:'M3 4h2l2.4 11h10.2L20 8H7M10 20h.01M17 20h.01',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+ leaf:'M5 19C5 10 10 5 19 5c0 9-5 14-14 14zM5 19l9-9',ban:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM6 6l12 12',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',dl:'M12 4v11M7 10l5 5 5-5M5 20h14',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
+ clock:'M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',store:'M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6'};
+const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"${n==='dots'?' stroke-width="3.2"':''}/></svg>`;
+const VEINS=`<svg class="veins" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 40C120 70 260 40 420 -10" stroke="rgba(255,255,255,.09)" stroke-width="5" fill="none"/>${[...Array(14)].map((_,i)=>`<path d="M${i*32-20} ${48-i*3}Q${i*32+10} 150 ${i*32-30} 320" stroke="rgba(255,255,255,.045)" stroke-width="2" fill="none"/>`).join('')}</svg>`;
 function applyTheme(){const t=S.theme==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):S.theme;document.documentElement.dataset.theme=t}
-const TORDER=['tight','standard','premium','exq'];
-const tierFor=d=>S.wkndUp&&wd(d)>=5?TORDER[Math.min(3,TORDER.indexOf(S.tier)+1)]:S.tier;
+const thKey=d=>{const ty=dayType(d);return ty!=='normal'?ty:(dayTheme(d)||'any')};
+const thLabel=d=>{const ty=dayType(d);if(ty!=='normal')return TYPES.find(x=>x[0]===ty)[1];const t=dayTheme(d);return t?THEMES.find(x=>x[0]===t)[1]+' day':''};
+const ring=(v,max,col,label)=>{const r=27,c=2*Math.PI*r,p=Math.max(0,Math.min(1,max?v/max:0));return`<div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}"/></svg><b>${label}</b></div>`};
+const AVC=['#13693a','#c0412a','#1a789f','#a87a12','#6f52b8','#b4235a','#3a6fc4','#76675a'];
+const av=n=>`<span class="av" style="background:${AVC[ART.hash(n)%AVC.length]}">${h(n.trim()[0]||'?')}</span>`;
+const NATIVE=()=>typeof ThaliNative!=='undefined'?ThaliNative:null;
+const gi=id=>`<div class="gi">${ART.ing(id)}</div>`;
 
-// prep reminders derived from the next day's ingredients
-const PREP=[[['rajma','chole','kalachana','lobia'],'Soak overnight'],[['moongw'],'Soak or sprout'],[['sabudana'],'Soak for 4–5 hours'],[['chickenb','chickenc','mutton'],'Thaw and marinate'],[['fish','prawn','salmon'],'Buy fresh or thaw, then marinate'],[['idlibatter'],'Keep batter ready']];
-function prep(d){const out=new Map();for(const m of Object.values(S.days[d]?.meals||{}))for(const x of m.items||[]){const q=DISH[x.d];if(q)for(const[i]of q.ing)for(const[ids,t]of PREP)if(ids.includes(i))out.set(i,[t,ING[i].name+' for '+q.name])}return[...out.values()]}
-function planText(f,t){let o='Meal plan '+fmtD(f)+' – '+fmtD(t)+'\n';for(let d=f;d<=t;d=addD(d,1)){const ty=dayType(d),r=S.days[d]||{};o+='\n'+fmtD(d)+(ty!=='normal'?' ('+TYPES.find(x=>x[0]===ty)[1]+')':'')+'\n';
- if(['cheat','out','fast','skip'].includes(ty)||!r.meals){o+='  nothing planned\n';continue}tplOf(d).slots.forEach(s=>o+='  '+s.name+': '+mealText(r.meals[s.id])+'\n')}return o}
+// ---------- overlays, routing, toast
+const OV=[];let route='home';
+function openOv(kind,fn){const el=document.createElement('div');el.className='ov '+kind;$('#ovs').appendChild(el);const o={kind,fn,el};OV.push(o);drawOv(o,1);history.pushState({r:route,ov:OV.length},'');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));return o}
+function drawOv(o,first){const b=o.el.querySelector('.ovb'),st=b?b.scrollTop:0;o.el.innerHTML=(o.kind==='pop'?'<div class="scrim" data-a="close"></div>':'')+`<div class="ovb">${o.kind==='pop'?'<div class="grab"></div>':''}${o.fn()}</div>`;if(!first)o.el.querySelector('.ovb').scrollTop=st}
+function dropOv(){const o=OV.pop();if(!o)return;o.el.classList.remove('on');setTimeout(()=>o.el.remove(),230)}
+const closeOv=()=>{if(OV.length)history.back()};
+function closeAll(then){const n=OV.length;if(!n){then&&then();return}let k=n;const f=()=>{if(--k<=0){removeEventListener('popstate',f);setTimeout(()=>then&&then(),30)}};addEventListener('popstate',f);for(let i=0;i<n;i++)setTimeout(()=>history.back(),i*40)}
+function refresh(){save();renderMain();OV.forEach(o=>drawOv(o));const it=$('#intro');if(it&&it.classList.contains('on'))it.innerHTML=introHTML()}
+function closeThen(fn){if(!OV.length)return fn();const f=()=>{removeEventListener('popstate',f);setTimeout(fn,15)};addEventListener('popstate',f);history.back()}
+function replaceTop(kind,fn){closeThen(()=>openOv(kind,fn))}
+const openFromPop=(kind,fn)=>OV.length&&OV[OV.length-1].kind==='pop'?replaceTop(kind,fn):openOv(kind,fn);
+const sheet=(title,body,extra='')=>`<div class="shh"><button class="icb" data-a="close" aria-label="Back">${ic('back')}</button><h2>${h(title)}</h2>${extra}</div><div class="shb">${body}</div>`;
+const pop=(title,body)=>`<div class="ph"><h2>${h(title)}</h2></div>${body}`;
+let TOASTFN=null;
+function toast(t,act,fn){const e=$('#toast');e.innerHTML=`<span>${h(t)}</span>`+(act?`<button data-a="toastAct">${h(act)}</button>`:'');e.classList.add('on');TOASTFN=fn||null;clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),act?5500:2400)}
+const withUndo=msg=>toast(msg,'Undo',()=>{if(undo()){ALT={};refresh();toast('Undone')}});
+addEventListener('popstate',e=>{const st=e.state||{r:'home',ov:0};while(OV.length>(st.ov||0))dropOv();if(st.r&&st.r!==route){route=st.r;renderMain();scrollTo(0,0)}});
+function go(r,push){if(push)history.pushState({r,ov:0},'');else history.replaceState({r,ov:0},'');route=r;renderMain();scrollTo(0,0)}
 
 // ---------- home
-function thali(d){const rec=S.days[d]||{},sl=tplOf(d).slots,n=sl.length,t=tot(rec.meals),nx=sl.findIndex(s=>{const m=rec.meals?.[s.id];return m&&(m.items||[]).length&&!m.st});
- const R=n>4?62:58,r=n>5?17:n>4?19:22;
- return`<svg class="thali" viewBox="0 0 220 220" role="img" aria-label="Today's meals. Tap a bowl to mark it eaten."><circle class="pl" cx="110" cy="110" r="106"/><circle class="rim" cx="110" cy="110" r="95"/>${sl.map((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,x=(110+R*Math.cos(a)).toFixed(1),y=(110+R*Math.sin(a)).toFixed(1),st=rec.meals?.[s.id]?.st||'';
- return`<g data-a="st" data-d="${d}" data-s="${s.id}"><circle class="k ${st}${i===nx?' next':''}" cx="${x}" cy="${y}" r="${r}"/><text class="kl ${st}" x="${x}" y="${+y+4}">${({breakfast:'Bfast',fruit:'Fruit',lunch:'Lunch',snack:'Snack',shake:'Shake',dinner:'Dinner'})[s.kind]}</text></g>`}).join('')}
- <text x="110" y="113" font-size="${n>1?22:26}">${Math.round(t.ek||t.k)}</text><text class="kl" x="110" y="127">${t.ek?'kcal eaten':'kcal planned'}</text></svg>`}
-function vHome(){const d=today(),tm=addD(d,1),type=dayType(d),rec=S.days[d]||{},tpl=tplOf(d),T=hhT(),t=tot(rec.meals),off=['cheat','out','fast','skip'].includes(type);
- const mk=d.slice(0,7),spent=S.orders.filter(o=>o.date.startsWith(mk)).reduce((a,o)=>a+ +o.total,0),dim=new Date(+d.slice(0,4),+d.slice(5,7),0).getDate(),bud=S.weeklyBudget>0?S.weeklyBudget*dim/7:0;
- const pr=planned(tm)?prep(tm):[],m=monday(d),wk=[...Array(7)].map((_,i)=>addD(m,i)),mo=pd(d).getMonth()+1,z=zone();
- const seas=Object.values(ING).filter(i=>i.se.length&&i.se.includes(mo)&&(!i.z.length||i.z.includes(z)));
- let top;
- if(off)top=`<div class="card empty"><h3>${TYPES.find(x=>x[0]===type)[1]} today</h3><div class="mut">Nothing is planned. Change the day type if plans changed.</div><button class="sm" style="margin-top:10px" data-a="day" data-d="${d}">Open today</button></div>`;
- else if(!planned(d)&&!Object.values(rec.meals||{}).some(x=>x.note))top=`<div class="card empty"><h3>No meals planned for today</h3><div class="mut">Generate a plan and today fills in along with the rest of the week.</div><button class="p" style="margin-top:12px" data-a="gen">${ic('spark')} Generate plan</button></div>`;
- else top=`<div class="card"><div class="row"><h3 class="sp" style="margin:0">Today's thali</h3>${type==='vrat'?'<span class="chip w">Vrat</span>':''}<button class="sm" data-a="day" data-d="${d}">Open day</button></div>${thali(d)}
- <div class="mut" style="text-align:center;margin-bottom:8px">Tap a bowl when you've eaten it. Target ${Math.round(T.k)} kcal, ${Math.round(t.p)} of ${Math.round(T.p)} g protein planned.</div>
- ${tpl.slots.map(s=>{const x=rec.meals?.[s.id];return`<div class="ml ${x?.st||''}"><span class="sl">${h(s.name)}${s.time?'<br>'+h(s.time):''}</span><span>${h(mealText(x))}</span></div>`}).join('')}</div>`;
- const ub=updAvail()&&S.updSkip!==S.upd.code?`<div class="card" style="border-color:var(--haldi);background:var(--haldi2)"><div class="row"><div class="sp"><b>Version ${h(S.upd.version)} is available</b><div class="mut">You have ${VERSION}.</div></div><button class="o sm" data-a="updshow">Update</button></div></div>`:'';
- return ub+top+`<div class="qa"><button data-a="gen">${ic('spark')}Generate plan</button><button data-a="tab" data-v="gro">${ic('basket')}Grocery list</button><button data-a="neworder">${ic('rupee')}Log an order</button></div>
- ${pr.length?`<div class="card"><h3>Prep tonight for ${WD[wd(tm)]}</h3>${pr.map(([a,b])=>`<div class="li"><div class="ico">${ic('pot')}</div><div class="n">${h(a)}<div class="mut">${h(b)}</div></div></div>`).join('')}</div>`:''}
- <div class="card"><div class="row" style="margin-bottom:8px"><h3 class="sp" style="margin:0">This week</h3><button class="sm" data-a="tab" data-v="cal">Full plan</button></div><div class="wk">${wk.map(x=>`<div class="${x===d?'td ':''}${planned(x)?'pl ':''}" data-a="day" data-d="${x}">${WD[wd(x)]}<b>${pd(x).getDate()}</b></div>`).join('')}</div></div>
- <div class="card"><div class="row"><div class="sp"><h3 style="margin:0">Groceries in ${MON[mo-1]}</h3><div class="mut">${bud?(spent>bud?'Over budget by '+rs(spent-bud):rs(bud-spent)+' left of '+rs(bud)):'Set a weekly budget in Settings to track against it'}</div></div><span class="big">${rs(spent)}</span></div>${bud?`<div class="bar" style="margin-top:10px"><b class="${spent>bud?'o':''}" style="width:${Math.min(100,spent/bud*100)}%"></b></div>`:''}</div>
- <div class="card"><h3>In season in ${h(S.city)}</h3><div class="chips">${seas.map(i=>`<span class="chip">${h(i.name)}</span>`).join('')||'<span class="mut">Nothing seasonal flagged this month.</span>'}</div></div>`}
+function nextMeal(){const now=new Date(),mins=now.getHours()*60+now.getMinutes(),d=today();
+ const pick=(day,after)=>{const rec=S.days[day];if(!rec?.meals||OFF.includes(dayType(day)))return null;return tplOf(day).slots.find(s=>{const m=rec.meals[s.id];if(!m||!(m.items||[]).length||m.st)return false;const[a,b]=(s.time||'23:00').split(':').map(Number);return a*60+b+90>=after})};
+ let s=pick(d,mins);if(s)return{d,s,tmr:0};const t=addD(d,1);s=pick(t,0);return s?{d:t,s,tmr:1}:null}
+function vHome(){const d=today(),type=dayType(d),rec=S.days[d]||{},tpl=tplOf(d),T=hhT(),t=tot(rec.meals),nm=S.members[0]?.name,hr=new Date().getHours();
+ const greet=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+(nm&&nm!=='Me'?', '+nm:'');
+ const nx=nextMeal();let hero=`<div class="hi">${h(greet)}</div><div class="sub">${WDL[wd(d)]} ${pd(d).getDate()} ${MON[pd(d).getMonth()]}, ${h(S.city)}</div>`;
+ if(nx){const m=S.days[nx.d].meals[nx.s.id],mt=mtot(m);
+  hero+=`<div class="when"><i></i>${nx.tmr?'Tomorrow, ':'Up next: '}${h(nx.s.name)}${nx.s.time?' at '+fmtTime(nx.s.time):''}</div>
+  <div class="plate-hero" data-a="day" data-d="${nx.d}">${ART.meal(m.items,m.note)}</div><div class="nm">${h(mealText(m))}</div><div class="meta">${Math.round(mt.k)} kcal, ${Math.round(mt.p)} g protein</div>
+  <div class="acts"><button class="btn lt p" data-a="eat" data-d="${nx.d}" data-s="${nx.s.id}">${ic('check')}Mark eaten</button><button class="btn lt" data-a="swapopen" data-d="${nx.d}" data-s="${nx.s.id}">${ic('refresh')}Swap</button></div>`}
+ else if(OFF.includes(type))hero+=`<div class="empty"><div class="gb th th-${type}" style="width:88px;height:88px;margin:18px auto 10px;border-radius:28px">${ART.glyph(type).replace('class="gly"','class="gly" style="width:56px;height:56px"')}</div><div class="nm">${{cheat:'Cheat day. Enjoy it.',out:'Eating out today',fast:'Fasting today',skip:'Away today'}[type]}</div><div class="meta">Nothing to cook. Change it if plans change.</div><div class="acts"><button class="btn lt" data-a="day" data-d="${d}">Change today</button></div></div>`;
+ else if(planned(d)){const tm=addD(d,1),last=[...tpl.slots].reverse().map(s=>rec.meals?.[s.id]).find(m=>m&&(m.items||[]).length),wk2=!weekPlanned(monday(tm));
+  hero+=`<div class="plate-hero" style="width:min(58vw,220px);opacity:.92">${ART.meal(last?.items||[])}</div><div class="nm">That's today done</div><div class="meta">${OFF.includes(dayType(tm))?'Tomorrow is a '+TYPES.find(x=>x[0]===dayType(tm))[1].toLowerCase()+'.':'Tomorrow isn\'t planned yet.'}</div>${OFF.includes(dayType(tm))?'':`<div class="acts">${wk2?`<button class="btn lt p" data-a="wizard" data-f="${tm}" data-t="${addD(monday(tm),6)}">${ic('spark')}Plan ${wd(tm)===0?'next week':'the rest of the week'}</button>`:`<button class="btn lt p" data-a="regen" data-d="${tm}">${ic('spark')}Plan tomorrow</button>`}</div>`}`}
+ else hero+=`<div class="plate-hero" style="width:min(58vw,220px)">${ART.meal([])}</div><div class="nm">Nothing planned yet</div><div class="meta">Plan the week and today fills in too.</div><div class="acts"><button class="btn lt p" data-a="wizard">${ic('spark')}Plan my week</button></div>`;
+ let o=`<section class="hero">${VEINS}${hero}</section>`;
+ if(planned(d)&&!OFF.includes(type)){const ns=nx&&!nx.tmr?nx.s.id:'';
+  o+=`<div class="sec"><h3>Today</h3><button class="link" data-a="day" data-d="${d}">Open day</button></div><div class="slots">${tpl.slots.map(s=>{const m=rec.meals?.[s.id];if(!m)return'';return`<div class="slot ${m.st||''}${s.id===ns?' next':''}" data-a="day" data-d="${d}"><div class="sa">${ART.meal(m.items,m.note)}</div><b>${h(s.name)}</b><span>${fmtTime(s.time)}</span>${(m.items||[]).length?`<button class="ck${m.st==='done'?' on':''}" data-a="eat" data-d="${d}" data-s="${s.id}" aria-label="Mark ${h(s.name)} eaten">${ic('check')}</button>`:''}</div>`}).join('')}</div>
+  <div class="card"><div class="rings">${ring(t.ek||0,T.k,'var(--leaf)',Math.round((t.ek||0)/T.k*100)+'%')}<div class="sp"><b>${Math.round(t.ek)} of ${Math.round(T.k)} kcal eaten</b><div class="mut">${Math.round(t.ep)} of ${Math.round(T.p)} g protein so far. Today's plan: ${Math.round(t.k)} kcal, ${Math.round(t.p)} g protein.</div></div></div></div>`}
+ const nm2=addD(monday(d),7),left=[...Array(7-wd(d))].map((_,i)=>addD(d,i)).filter(x=>!planned(x)&&!OFF.includes(dayType(x))).length;
+ if(wd(d)>=4&&!weekPlanned(nm2))o+=`<div class="nudge"><div class="na">${ART.meal(['toor-dal-tadka','bhindi-sabzi','phulka-wheat-roti','cucumber-salad'].filter(x=>DISH[x]).map(x=>({d:x,q:1})))}</div><div class="sp"><b class="disp" style="font-size:18px">Plan next week</b><div class="mut" style="margin:2px 0 8px">${fmtR(nm2,addD(nm2,6))}: the menu and grocery list in one go.</div><button class="btn p sm" data-a="wizard" data-f="${nm2}" data-t="${addD(nm2,6)}">Plan next week</button></div></div>`;
+ else if(left&&weekPlanned(monday(d)))o+=`<div class="nudge"><div class="sp"><b>${left} day${left>1?'s':''} left empty this week</b><div class="mut" style="margin:2px 0 8px">Fill them without touching the rest.</div><button class="btn p sm" data-a="fillweek">Fill the gaps</button></div></div>`;
+ const pr=planned(addD(d,1))?prep(addD(d,1)):[];
+ if(pr.length)o+=`<div class="card"><h3>Prep tonight for ${WDL[wd(addD(d,1))]}</h3>${pr.map(([a,b,i])=>`<div class="li">${gi(i)}<div class="n"><b>${h(a)}</b><span class="mut">${h(b)}</span></div></div>`).join('')}</div>`;
+ const m=monday(d);o+=`<div class="sec"><h3>This week</h3><button class="link" data-a="tab" data-v="plan">Full plan</button></div><div class="card" style="padding:12px"><div class="wkstrip">${[...Array(7)].map((_,i)=>{const x=addD(m,i);return`<div class="th th-${thKey(x)}${x===d?' td':''}${planned(x)||OFF.includes(dayType(x))?'':' np'}" data-a="day" data-d="${x}">${WD[i]}${ART.glyph(thKey(x))}<b>${pd(x).getDate()}</b></div>`}).join('')}</div></div>`;
+ const mk=d.slice(0,7),spent=S.orders.filter(x=>x.date.startsWith(mk)).reduce((a,x)=>a+ +x.total,0),bud=S.monthBudget;
+ o+=`<div class="card" data-a="tab" data-v="spend"><div class="row"><div class="sp"><h3 style="margin:0">Groceries in ${MON[pd(d).getMonth()]}</h3><div class="mut">${bud?(spent>bud?'Over budget by '+rs(spent-bud):rs(bud-spent)+' left of '+rs(bud)):'No monthly budget set yet'}</div></div><span class="big">${rs(spent)}</span></div>${bud?`<div class="bar" style="margin-top:12px"><b class="${spent>bud?'r':''}" style="width:${Math.min(100,spent/bud*100)}%"></b></div>`:''}</div>`;
+ const mo=pd(d).getMonth()+1,z=zone(),seas=Object.values(ING).filter(i=>i.se.length&&i.se.includes(mo)&&(!i.z.length||i.z.includes(z)));
+ if(seas.length)o+=`<div class="sec"><h3>In season in ${h(S.city)}</h3></div><div class="hs">${seas.map(i=>`<button class="prod" style="border:0;background:none;padding:0" data-a="ingpop" data-id="${i.id}"><span>${ART.ing(i.id)}</span>${h(i.name.replace(/ \(.*\)/,''))}</button>`).join('')}</div>`;
+ return o}
 
-// ---------- more
-function vMore(){const row=(a,v,i,t,sub)=>`<div class="li" data-a="${a}" data-v="${v}"><div class="ico">${ic(i)}</div><div class="n">${t}<div class="mut">${sub}</div></div>${ic('next','s')}</div>`;
- return`<div class="card">${row('go','lib','book','Dishes and ingredients',Object.values(DISH).filter(d=>d.role!=='F').length+' dishes, '+Object.keys(ING).length+' ingredients, add your own')}
- ${row('pantry','','jar','Pantry staples',S.pantry.length+' item(s) you always have, left off grocery lists')}
- ${row('insights','','chart','Insights','Calories, protein, meals eaten and weight')}
- ${row('shareplan','','share','Share this week\'s plan','Send the menu on WhatsApp or copy it')}
- ${row('updcheck','','refresh','Check for updates',updAvail()?'Version '+h(S.upd.version)+' is available':'Version '+VERSION+(S.upd?.at?', last checked '+fmtD(S.upd.at):''))}
- ${row('go','set','gear','Settings','City, budget, household, weekly rhythm, meal setups, backup')}</div>
- <div class="card"><div class="row"><div class="ico" style="width:38px;height:38px;border-radius:12px;background:var(--leaf2);color:var(--leaf);display:flex;align-items:center;justify-content:center">${ic('sun')}</div><span class="sp">Appearance</span><select style="width:auto" data-c="theme">${opts([['auto','Match phone'],['light','Light'],['dark','Dark']],S.theme)}</select></div></div>
- <div class="card"><h3>About</h3><div class="mut">ThaliPlan ${VERSION}. Works offline; everything is stored on this phone. Only the update check uses the internet. Calorie, protein and price figures are estimates, not medical or dietetic advice.</div><label class="ck" style="margin-top:10px"><input type="checkbox" data-c="autoUpd"${S.autoUpd!==false?' checked':''}> Check for updates once a day (needs internet)</label><button class="sm" style="margin-top:6px" data-a="tour">See the welcome screens again</button></div>`}
-function pantrySheet(){return sheet('Pantry staples',`<div class="mut" style="margin:0 4px 8px">Tick what your kitchen always has. Ticked items are left off grocery lists and cost estimates.</div><input placeholder="Search ingredients…" data-i="panq">
- <div class="card" id="panlist" style="margin-top:8px">${Object.values(ING).sort((a,b)=>S.pantry.includes(b.id)-S.pantry.includes(a.id)||a.cat-b.cat||a.name.localeCompare(b.name)).map(i=>`<label class="li ck" style="margin:0" data-n="${h(i.name.toLowerCase())}"><input type="checkbox" data-c="pantry" data-id="${i.id}"${S.pantry.includes(i.id)?' checked':''}><span class="n">${h(i.name)}<span class="mut"> ${CATS[i.cat]}</span></span></label>`).join('')}</div>`)}
-function insightsSheet(){const T=hhT(),t=today(),days=[...Array(14)].map((_,i)=>addD(t,i-13)),data=days.map(d=>tot(S.days[d]?.meals)),mx=Math.max(T.k*1.15,...data.map(x=>x.k));
- let meals=0,done=0,kp=0,pp=0,n=0,cheat=0;days.forEach((d,i)=>{if(dayType(d)==='cheat')cheat++;if(data[i].k){kp+=data[i].k;pp+=data[i].p;n++}Object.values(S.days[d]?.meals||{}).forEach(m=>{if((m.items||[]).length&&d<=t){meals++;if(m.st==='done')done++}})});
- const H=120,bw=16,gap=6,W=14*(bw+gap),y=v=>H-v/mx*H,ws=[...S.weights].sort((a,b)=>a.d.localeCompare(b.d)),last=ws[ws.length-1];
- let wl='';if(ws.length>1){const lo=Math.min(...ws.map(w=>w.w)),hi=Math.max(...ws.map(w=>w.w)),sp=hi-lo||1;wl=`<svg viewBox="0 0 300 70" style="width:100%;margin-top:8px"><polyline fill="none" stroke="var(--leaf)" stroke-width="2.5" stroke-linejoin="round" points="${ws.map((w,i)=>(6+i*288/(ws.length-1)).toFixed(1)+','+(62-(w.w-lo)/sp*54).toFixed(1)).join(' ')}"/></svg>`}
- return sheet('Insights',`<div class="card"><h3>Calories, last 14 days</h3><svg viewBox="0 0 ${W} ${H+18}" style="width:100%">${days.map((d,i)=>{const x=i*(bw+gap),v=data[i];return`<rect x="${x}" y="${y(v.k)}" width="${bw}" height="${v.k/mx*H}" rx="3" fill="var(--steel2)"/><rect x="${x}" y="${y(v.ek)}" width="${bw}" height="${v.ek/mx*H}" rx="3" fill="var(--leaf)"/><text x="${x+bw/2}" y="${H+13}" font-size="9" text-anchor="middle" fill="var(--mut)">${pd(d).getDate()}</text>`}).join('')}<line x1="0" x2="${W}" y1="${y(T.k)}" y2="${y(T.k)}" stroke="var(--haldi)" stroke-width="2" stroke-dasharray="5 4"/></svg>
- <div class="chips"><span class="chip n">Planned</span><span class="chip">Eaten</span><span class="chip w">Target ${Math.round(T.k)} kcal</span></div></div>
- <div class="card"><div class="g2"><div><div class="big">${n?Math.round(kp/n):'–'}</div><div class="mut">avg kcal planned per day</div></div><div><div class="big">${n?Math.round(pp/n):'–'} g</div><div class="mut">avg protein, target ${Math.round(T.p)} g</div></div><div style="margin-top:10px"><div class="big">${meals?Math.round(done/meals*100)+'%':'–'}</div><div class="mut">planned meals marked eaten</div></div><div style="margin-top:10px"><div class="big">${cheat}</div><div class="mut">cheat day(s) in 14 days</div></div></div></div>
- <div class="card"><h3>Weight</h3>${last?`<div><span class="big">${last.w} kg</span> <span class="mut">on ${fmtD(last.d)}${ws.length>1?', '+((last.w-ws[0].w)>0?'+':'')+(last.w-ws[0].w).toFixed(1)+' kg since '+fmtD(ws[0].d):''}</span></div>`:'<div class="mut">Log your weight now and then to see the trend next to your plan.</div>'}${wl}
- <div class="row" style="margin-top:10px"><input type="number" step="0.1" id="wv" placeholder="Today's weight (kg)" class="sp" style="width:auto"><button class="p" data-a="addweight">Save</button></div></div>`)}
-function shareSheet(){const m=monday(S.ui.cur);return sheet('Share plan',`<div class="card"><textarea id="ex" rows="16" readonly>${h(planText(m,addD(m,6)))}</textarea><div class="row" style="margin-top:10px"><button class="p sp" data-a="washare">Send on WhatsApp</button><button class="sp" data-a="excopy">Copy</button></div></div>`)}
+// ---------- plan
+function dayCard(d){const rec=S.days[d]||{},type=dayType(d),tpl=tplOf(d),t=tot(rec.meals),k=thKey(d),lab=thLabel(d);
+ let body='';
+ if(OFF.includes(type))body=`<div class="off">${{cheat:'Cheat day: nothing planned. Enjoy it.',out:'Eating out: nothing to cook.',fast:'Full fast: water and coconut water.',skip:'Away: nothing planned.'}[type]}</div>`;
+ else if(!planned(d)&&!Object.values(rec.meals||{}).some(m=>m.note))body=`<div class="off">Not planned yet. <button class="link" data-a="regen" data-d="${d}">Plan this day</button></div>`;
+ else body=tpl.slots.map(s=>{const m=rec.meals?.[s.id];if(!m)return'';return`<div class="mr ${m.st||''}"><div class="ma">${ART.meal(m.items,m.note)}</div><div class="mt"><small>${h(s.name)}${s.time?', '+fmtTime(s.time):''}${m.lock?', kept':''}</small><div>${h(mealText(m)||'—')}</div></div>${(m.items||[]).length?`<button class="ck${m.st==='done'?' on':''}" data-a="eat" data-d="${d}" data-s="${s.id}" aria-label="Mark eaten">${ic('check')}</button>`:''}</div>`}).join('');
+ return`<div class="day th th-${k}${d===today()?' today':''}" data-a="day" data-d="${d}"><div class="dh"><div class="gb">${ART.glyph(k)}</div><div class="t"><b>${WDL[wd(d)]}${d===today()?' (today)':''}</b><span class="tl">${pd(d).getDate()} ${MON[pd(d).getMonth()]}${lab?', '+h(lab):''}</span></div>${t.k?`<span class="chip n">${Math.round(t.k)} kcal</span>`:''}</div>${body}</div>`}
+function vPlan(){const cur=S.ui.cur,T=hhT();let o=`<div class="seg" style="margin-bottom:12px"><button class="${S.ui.view==='week'?'on':''}" data-a="view" data-v="week">Week</button><button class="${S.ui.view==='month'?'on':''}" data-a="view" data-v="month">Month</button></div>`;
+ if(S.ui.view==='month'){const f=pd(cur);f.setDate(1);const y=f.getFullYear(),mo=f.getMonth(),n=new Date(y,mo+1,0).getDate(),off=(f.getDay()+6)%7;
+  return o+`<div class="wknav"><button class="icb" data-a="nav" data-n="-30" aria-label="Previous month">${ic('back')}</button><div class="t"><b>${MON[mo]} ${y}</b><span>Tap a date to open it</span></div><button class="icb" data-a="nav" data-n="30" aria-label="Next month">${ic('next')}</button></div>
+  <div class="card" style="padding:10px"><div class="mg">${WD.map(w=>`<div class="wh">${w}</div>`).join('')}${'<div></div>'.repeat(off)}${[...Array(n)].map((_,i)=>{const d=ds(new Date(y,mo,i+1));return`<div class="mc th th-${thKey(d)}${d===today()?' td':''}${planned(d)||OFF.includes(dayType(d))?'':' np'}" data-a="day" data-d="${d}">${i+1}${ART.glyph(thKey(d))}</div>`}).join('')}</div></div>`}
+ const m=monday(cur),days=[...Array(7)].map((_,i)=>addD(m,i)),tm=monday(today()),lab=m===tm?'This week':m===addD(tm,7)?'Next week':m===addD(tm,-7)?'Last week':'';
+ o+=`<div class="wknav"><button class="icb" data-a="nav" data-n="-7" aria-label="Previous week">${ic('back')}</button><div class="t"><b>${fmtR(m,days[6])}</b><span>${lab}</span></div><button class="icb" data-a="nav" data-n="7" aria-label="Next week">${ic('next')}</button></div>`;
+ const from=m<today()?today():m;
+ if(!weekPlanned(m)){const prev=weekPlanned(addD(m,-7));
+  return o+`<div class="card emp"><div class="ea">${ART.meal([])}</div><h3>Nothing planned for ${fmtR(m,days[6])}</h3><p>Mark vrat and cheat days, skip what you don't want this week, and get the menu with its grocery list.</p><button class="btn p big w" data-a="wizard" data-f="${from}" data-t="${days[6]}">${ic('spark')}Plan this week</button>${prev?`<button class="btn w ghost" style="margin-top:6px" data-a="repeat">${ic('refresh')}Repeat last week's menu</button>`:''}</div>`+days.map(d=>`<div class="day th th-${thKey(d)}" data-a="day" data-d="${d}" style="padding-bottom:10px"><div class="dh" style="margin:0"><div class="gb">${ART.glyph(thKey(d))}</div><div class="t"><b>${WDL[wd(d)]}</b><span class="tl">${pd(d).getDate()} ${MON[pd(d).getMonth()]}${thLabel(d)?', '+h(thLabel(d)):''}</span></div></div></div>`).join('')}
+ let k=0,p=0,cost=0,n=0;days.forEach(d=>{if(planned(d)){const t=tot(S.days[d].meals);k+=t.k;p+=t.p;cost+=t.cost*headcount(d);n++}});
+ const w=S.weeks[m]||{};
+ o+=`<div class="sum"><div><b>${Math.round(k/n)}</b><span>kcal a day (target ${Math.round(T.k)})</span></div><div><b>${Math.round(p/n)} g</b><span>protein a day (target ${Math.round(T.p)} g)</span></div><div><b>${rs(cost)}</b><span>groceries, estimated</span></div></div>`;
+ const tags=[...(w.excl||[]).map(i=>`<span class="tag x">${h(ING[i]?.name||i)}</span>`),...(w.use||[]).map(i=>`<span class="tag u">${h(ING[i]?.name||i)}</span>`)];
+ o+=`<div class="card" style="padding:12px 14px">${tags.length?`<div class="mut" style="margin-bottom:6px">This week you're skipping the red ones${(w.use||[]).length?' and using up the green ones':''}.</div><div class="chips" style="margin-bottom:10px">${tags.join('')}</div>`:''}
+  <div class="row"><button class="btn sm p" data-a="wizard" data-f="${from}" data-t="${days[6]}" data-keep="1">${ic('edit','s')}Change this week</button><button class="btn sm" data-a="poster">${ic('image','s')}Poster</button><span class="sp"></span><button class="icb" data-a="weekmore" aria-label="More for this week">${ic('dots')}</button></div></div>`;
+ return o+days.map(dayCard).join('')}
+function weekMorePop(){const m=monday(S.ui.cur);return pop('This week',`
+ <button class="act" data-a="shareplan"><span class="ib">${ic('share')}</span><span>Share the menu as text<small>For WhatsApp, notes or your cook</small></span></button>
+ <button class="act" data-a="repeat"><span class="ib">${ic('refresh')}</span><span>Repeat last week's menu<small>Copies ${fmtR(addD(m,-7),addD(m,-1))}</small></span></button>
+ <button class="act" data-a="tab" data-v="gro"><span class="ib">${ic('basket')}</span><span>Grocery list for this week</span></button>
+ <button class="act" data-a="clearweek"><span class="ib" style="background:#fbe1e7;color:var(--beet)">${ic('trash')}</span><span>Clear this week<small>You can undo right after</small></span></button>`)}
 
-// ---------- in-app update check (reads release/version.json from the GitHub repo)
-const UPDATE_URL='https://raw.githubusercontent.com/ninjapotato069/Meal_Plan/main/release/version.json';
-const UPDATE_OK=/^https:\/\/(github\.com|raw\.githubusercontent\.com)\/ninjapotato069\/Meal_Plan\//i;
-const updAvail=()=>S.upd&&+S.upd.code>BUILD&&UPDATE_OK.test(S.upd.url||'');
-async function checkUpdate(manual){try{const r=await fetch(UPDATE_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
-  S.upd={at:today(),code:+j.code||0,version:String(j.version||''),url:String(j.url||''),notes:Array.isArray(j.notes)?j.notes.slice(0,8).map(String):[]};save();
-  if(updAvail()){if(manual)openSheet(updateSheet);else if(!sheetFn)renderTab()}else if(manual){toast('You have the latest version');renderTab()}}
- catch(e){if(manual)toast('Could not check. Are you online?')}}
-function updateSheet(){const u=S.upd||{};return sheet('Update available',`<div class="card"><div><span class="big">Version ${h(u.version)}</span></div><div class="mut">You have ${VERSION}.</div>
- ${u.notes.length?`<div style="margin-top:10px">${u.notes.map(n=>`<div class="ml"><span>${ic('check','s')}</span><span>${h(n)}</span></div>`).join('')}</div>`:''}
- <button class="p w" style="margin-top:14px;min-height:48px" data-a="upddl">Download update</button><button class="w" style="margin-top:8px" data-a="updskip">Skip this version</button></div>
- <div class="card"><h3>How to install</h3><div class="ml"><span class="sl" style="flex-basis:20px">1</span><span>Your browser opens and downloads the APK file.</span></div><div class="ml"><span class="sl" style="flex-basis:20px">2</span><span>Open the downloaded file and tap Update. Allow installs from your browser if Android asks.</span></div><div class="ml"><span class="sl" style="flex-basis:20px">3</span><span>Your plans, orders and settings stay as they are.</span></div></div>`)}
+// ---------- day sheet
+function daySheet(d){return()=>{const rec=S.days[d]||{},type=dayType(d),tpl=tplOf(d),t=tot(rec.meals),T=hhT(),hc=headcount(d),k=thKey(d);
+ const set=`<button class="card th th-${k}" data-a="daysettings" data-d="${d}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px"><div class="gb">${ART.glyph(k)}</div><div class="sp"><b>${h(thLabel(d)||'Normal day')}</b><div class="mut">${hc} ${hc>1?'people':'person'} eating, ${h(tpl.name)}</div></div><span class="link">Change</span></button>`;
+ let meals='';
+ if(OFF.includes(type))meals=`<div class="card emp"><h3>${TYPES.find(x=>x[0]===type)[1]}</h3><p>Nothing is planned. Change the day type if plans change.</p></div>`;
+ else meals=tpl.slots.map(s=>{const m=rec.meals?.[s.id]||{items:[]},mt=mtot(m),has=(m.items||[]).length;
+  return`<div class="mc2 ${m.st||''}"><div class="top"><b>${h(s.name)}</b><span class="mut">${fmtTime(s.time)}${s.weight!=='normal'?', '+s.weight:''}</span><span class="sp"></span>${m.lock?`<span class="chip y">${ic('pin','s')}Kept</span>`:''}${m.st==='done'?'<span class="chip">Eaten</span>':m.st==='skip'?'<span class="chip n">Skipped</span>':''}</div>
+  <div class="body"><div class="ba">${ART.meal(m.items,m.note)}</div><div class="dl">${has?m.items.map(x=>{const q=DISH[x.d];return q?`<div class="dn" data-a="dish" data-id="${q.id}"><span>${x.q>1?x.q+' × ':''}${h(q.name)}</span><span>${Math.round(q.k*x.q*pf())} kcal</span></div>`:''}).join('')+`<div class="mut" style="margin-top:4px">${Math.round(mt.k)} kcal, ${Math.round(mt.p)} g protein</div>`:`<div class="mut">${h(m.note||'Nothing planned')}</div>`}</div></div>
+  <div class="acts"><button class="btn sm" data-a="swapopen" data-d="${d}" data-s="${s.id}">${ic('refresh','s')}Swap</button>${has?`<button class="btn sm${m.st==='done'?' p':''}" data-a="eat" data-d="${d}" data-s="${s.id}">${ic('check','s')}${m.st==='done'?'Eaten':'Mark eaten'}</button>`:''}<button class="icb" data-a="mealmore" data-d="${d}" data-s="${s.id}" aria-label="More options">${ic('dots')}</button></div></div>`}).join('');
+ const tot2=OFF.includes(type)?'':`<div class="card"><h3>Day total per person</h3><div class="rings">${ring(t.k,T.k,'var(--leaf)',Math.round(t.k))}${ring(t.p,T.p,'var(--haldi)',Math.round(t.p)+'g')}<div class="sp mut">${Math.round(t.k)} of ${Math.round(T.k)} kcal and ${Math.round(t.p)} of ${Math.round(T.p)} g protein planned. Carbs ${Math.round(t.c)} g, fat ${Math.round(t.f)} g. Ingredients about ${rs(t.cost*hc)} for ${hc}.</div></div></div>
+  <div class="row"><button class="btn sp" data-a="regen" data-d="${d}">${ic('refresh','s')}New menu for this day</button><button class="btn d" data-a="clear" data-d="${d}">${ic('trash','s')}Clear</button></div>`;
+ return sheet(`${WDL[wd(d)]} ${pd(d).getDate()} ${MON[pd(d).getMonth()]}`,set+meals+tot2)}}
+function daySettingsPop(d){return()=>{const type=dayType(d),th=dayTheme(d),hc=headcount(d),tpl=tplOf(d);
+ return pop(`${WDL[wd(d)]} ${pd(d).getDate()} ${MON[pd(d).getMonth()]}`,`<label class="f" style="margin-top:0">Type of day</label><div class="chips">${TYPES.map(([v,l])=>`<button class="opt${type===v?' on':''}" data-a="settype" data-d="${d}" data-v="${v}">${ART.glyph(v)}${l}</button>`).join('')}</div>
+ ${OFF.includes(type)?'':`<label class="f">Theme</label><div class="chips">${THEMES.map(([v,l])=>`<button class="opt${th===v?' on':''}" data-a="settheme" data-d="${d}" data-v="${v}">${ART.glyph(v||'any')}${l}</button>`).join('')}</div>`}
+ <div class="row" style="margin-top:16px"><span class="sp">People eating</span><span class="stp"><button data-a="hc" data-d="${d}" data-n="-1" aria-label="Fewer">−</button><b>${hc}</b><button data-a="hc" data-d="${d}" data-n="1" aria-label="More">+</button></span></div>
+ <label class="f">Meals this day</label><select data-c="daytpl" data-d="${d}">${opts(S.templates.map(x=>[x.id,x.name]),tpl.id)}</select>
+ <div class="mut" style="margin-top:10px">Changes apply to this day only. The menu updates straight away.</div>`)}}
+function mealMorePop(d,sid){return()=>{const m=S.days[d]?.meals?.[sid]||{},s=tplOf(d).slots.find(x=>x.id===sid);
+ return pop(s?.name||'Meal',`<button class="act" data-a="lock" data-d="${d}" data-s="${sid}"><span class="ib">${ic('pin')}</span><span>${m.lock?'Stop keeping this meal':'Keep this meal'}<small>Kept meals stay when you make a new menu</small></span></button>
+ <button class="act" data-a="pick" data-d="${d}" data-s="${sid}"><span class="ib">${ic('edit')}</span><span>Choose dishes myself</span></button>
+ <button class="act" data-a="skipmeal" data-d="${d}" data-s="${sid}"><span class="ib">${ic('x')}</span><span>${m.st==='skip'?'Undo skip':'Mark as skipped'}<small>Not counted in calories or groceries</small></span></button>
+ <button class="act" data-a="clearmeal" data-d="${d}" data-s="${sid}"><span class="ib" style="background:#fbe1e7;color:var(--beet)">${ic('trash')}</span><span>Clear this meal</span></button>`)}}
+let ALT={};
+function swapPop(d,sid){return()=>{const s=tplOf(d).slots.find(x=>x.id===sid);const key=d+sid;if(!ALT[key])ALT[key]=mealOptions(d,sid,4);const list=ALT[key];
+ return pop('Swap '+(s?.name||'meal').toLowerCase(),`${list.length?list.map((m,i)=>{const t=mtot(m);return`<button class="alt" data-a="usealt" data-d="${d}" data-s="${sid}" data-i="${i}"><div class="aa">${ART.meal(m.items,m.note)}</div><div class="at">${h(mealText(m))}<small>${Math.round(t.k)} kcal, ${Math.round(t.p)} g protein, about ${rs(t.cost)}</small></div></button>`}).join(''):'<p class="mut">No other options fit today\'s rules. Try choosing dishes yourself.</p>'}
+ <div class="row" style="margin-top:4px"><button class="btn sp" data-a="morealt" data-d="${d}" data-s="${sid}">${ic('refresh','s')}Other options</button><button class="btn sp" data-a="pick" data-d="${d}" data-s="${sid}">${ic('search','s')}Choose myself</button></div>`)}}
+function pickSheet(d,sid){return()=>{const tpl=tplOf(d),s=tpl.slots.find(x=>x.id===sid),c=mkC(d),K={breakfast:'B',lunch:'L',dinner:'D',snack:'S'}[s.kind],m=S.days[d]?.meals?.[sid]||{items:[]};
+ const list=Object.values(DISH).filter(q=>s.kind==='fruit'?q.role==='F':s.kind==='shake'?q.role==='K':q.slots.includes(K)).sort((a,b)=>okDish(b,c)-okDish(a,c)||a.name.localeCompare(b.name));
+ return sheet('Choose for '+s.name,`<div class="card" style="padding:12px"><div class="mut" style="margin-bottom:8px">In this meal</div><div class="chips">${(m.items||[]).map((x,i)=>`<span class="tag">${h(DISH[x.d]?.name)}<button data-a="rmpick" data-d="${d}" data-s="${sid}" data-i="${i}" aria-label="Remove">${ic('x','s')}</button></span>`).join('')||'<span class="mut">Nothing yet. Tap dishes below.</span>'}</div></div>
+ <input placeholder="Search dishes" data-i="pickq" style="margin-bottom:10px"><div class="mut" style="margin:0 4px 8px">Faded dishes break today's rules (diet, theme, season or budget). You can still add them.</div>
+ <div class="card" id="plist" style="padding:4px 12px">${list.map(q=>`<div class="li" data-n="${h(q.name.toLowerCase())}" data-a="addpick" data-d="${d}" data-s="${sid}" data-id="${q.id}" style="${okDish(q,c)?'':'opacity:.45'}"><div style="width:48px;flex:0 0 48px">${ART.dish(q)}</div><div class="n"><b>${h(q.name)}</b><span class="mut">${Math.round(q.k)} kcal, ${Math.round(q.p)} g protein, ${rs(q.cost)}</span></div>${ic('plus')}</div>`).join('')}</div>`,`<button class="btn p sm" data-a="close">Done</button>`)}}
 
-// ---------- welcome flow
-let W=0;
-const PLATE=`<svg class="plate" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="106" fill="#dfe5e7" stroke="#c3ccd0"/><circle cx="110" cy="110" r="95" fill="#f4f6f7" stroke="#d5dcde"/><circle cx="110" cy="52" r="24" fill="#f2b705" stroke="#c3ccd0" stroke-width="5"/><circle cx="163" cy="88" r="22" fill="#0f6b4a" stroke="#c3ccd0" stroke-width="5"/><circle cx="57" cy="88" r="22" fill="#fff" stroke="#c3ccd0" stroke-width="5"/><circle cx="150" cy="150" r="21" fill="#b4235a" stroke="#c3ccd0" stroke-width="5"/><circle cx="96" cy="142" r="38" fill="#e9cf9c"/><circle cx="84" cy="132" r="4" fill="#c9a66b"/><circle cx="106" cy="150" r="5" fill="#c9a66b"/><circle cx="98" cy="124" r="3" fill="#c9a66b"/><circle cx="82" cy="154" r="3" fill="#c9a66b"/></svg>`;
-function introHTML(){const m=S.members[0],dots=`<div class="row"><button class="back" data-a="iback" aria-label="Back">${ic('back')}</button><div class="dots sp" style="margin:0">${[1,2,3,4].map(i=>`<i class="${i<=W?'on':''}"></i>`).join('')}</div></div>`;
- if(W===0)return`<div class="in"><div class="hero">${PLATE}<h1>Sunday meal planning, done in a minute.</h1><p>Tell ThaliPlan your city, your people and your routine. It writes the week's menu, the grocery list and keeps the spend log.</p>
- <ul class="pts"><li>${ic('check')}<span>Menus built from what is local and in season where you live</span></li><li>${ic('check')}<span>Vrat days, cheat days and fasting windows are part of the plan</span></li><li>${ic('check')}<span>Calories, protein and grocery cost for every day</span></li></ul></div>
- <button class="p w" style="margin-top:20px;min-height:50px;font-size:16px" data-a="inext">Set up my kitchen</button><button class="w" style="border:0;background:none;color:var(--mut);margin-top:4px" data-a="iskip">Skip and use the defaults</button></div>`;
- const foot=l=>`<div class="sp"></div><button class="p w" style="margin-top:20px;min-height:50px;font-size:16px" data-a="inext">${l}</button>`;
- if(W===1)return`<div class="in">${dots}<h2 style="margin-top:14px">Your kitchen</h2><p>Sets which ingredients, fish and seasons the planner draws from.</p>
- <label>Your name</label><input id="wn" value="${h(m.name==='Me'?'':m.name)}" placeholder="Optional"><label>City</label><select id="wc">${opts(Object.keys(CITIES),S.city)}</select>
- <div class="g2"><div><label>People eating at home</label><input type="number" id="wp" min="1" max="12" value="${S.members.length}"></div><div><label>Household diet</label><select id="wdi">${opts(DIETS,m.diet)}</select></div></div>${foot('Next')}</div>`;
- if(W===2)return`<div class="in">${dots}<h2 style="margin-top:14px">About you</h2><p>Used only to estimate your daily calorie and protein targets.</p>
- <div class="g2"><div><label>Age</label><input type="number" id="ma" value="${m.age}"></div><div><label>Sex</label><select id="ms">${opts([['M','Male'],['F','Female']],m.sex)}</select></div><div><label>Weight (kg)</label><input type="number" id="mw" value="${m.wt}"></div><div><label>Height (cm)</label><input type="number" id="mh" value="${m.ht}"></div></div>
- <label>Activity</label><select id="mact">${opts([[1.2,'Mostly sitting'],[1.375,'Light (1–3 workouts a week)'],[1.55,'Moderate (3–5 workouts a week)'],[1.725,'Very active (6–7 workouts a week)']],m.act)}</select>
- <label>Goal</label><select id="mg">${opts([['lose','Lose fat'],['maintain','Maintain'],['gain','Gain']],m.goal)}</select>${foot('Next')}</div>`;
- if(W===3)return`<div class="in">${dots}<h2 style="margin-top:14px">How you eat</h2><p>Pick the closest routine. You can edit timings and slots later.</p>
- ${S.templates.map(t=>`<label class="opt"><input type="radio" name="wtpl" value="${t.id}"${t.id===S.tpl?' checked':''}><span><b>${h(t.name)}</b><br><span class="mut">${t.slots.map(s=>h(s.name)+(s.time?' '+s.time:'')).join(', ')}</span></span></label>`).join('')}
- <div class="g2"><div><label>Food style</label><select id="wg">${opts(GOALS,S.goal)}</select></div><div><label>Budget</label><select id="wt">${opts(TIERS,S.tier)}</select></div></div>${foot('Next')}</div>`;
- return`<div class="in">${dots}<h2 style="margin-top:14px">Your weekly rhythm</h2><p>Give days a theme if you follow one. Leave the rest open.</p>
- ${WD.map((w,i)=>`<div class="row" style="margin-top:8px"><b style="flex:0 0 40px">${w}</b><select class="sp" style="width:auto" data-c="rtheme" data-i="${i}">${opts(THEMES,S.rules[i]?.theme||'')}</select></div>`).join('')}
- <label class="ck" style="margin-top:14px"><input type="checkbox" data-c="nvThemeOnly"${S.nvThemeOnly?' checked':''}> Non-veg only on chicken, seafood and mutton days</label>
- <label class="ck"><input type="checkbox" data-c="vratSkipLunch"${S.vratSkipLunch?' checked':''}> Skip lunch on vrat days</label>${foot('Build my first week')}</div>`}
-function showIntro(){const e=$('#intro');e.classList.add('on');e.innerHTML=introHTML();e.scrollTop=0}
-function endIntro(gen){S.onb=1;if(gen){const t=today(),f=wd(t)>=5?addD(monday(t),7):t,to=addD(monday(f),6);for(let d=f;d<=to;d=addD(d,1))genDay(d);S.ui.gf=f;S.ui.gt=to}
- save();W=0;$('#intro').classList.remove('on');$('#intro').innerHTML='';location.replace('#home');renderTab();if(gen)toast('Your first week is planned')}
-Object.assign(A,{
- go:e=>{location.hash=e.v;window.scrollTo(0,0)},
- hback:()=>{if(history.length>1)history.back();else A.tab({v:'more'})},
- pantry:()=>openSheet(pantrySheet),insights:()=>openSheet(insightsSheet),shareplan:()=>openSheet(shareSheet),
- washare:()=>{location.href='https://wa.me/?text='+encodeURIComponent($('#ex').value)},
- addweight:()=>{const w=+$('#wv').value;if(!(w>20&&w<300))return toast('Enter a weight in kg');S.weights=S.weights.filter(x=>x.d!==today());S.weights.push({d:today(),w});refresh()},
- repeat:()=>{const m=monday(S.ui.cur);let n=0;for(let i=0;i<7;i++){const src=S.days[addD(m,i-7)];if(src&&src.meals){const c=JSON.parse(JSON.stringify(src));Object.values(c.meals).forEach(x=>delete x.st);S.days[addD(m,i)]=c;n++}}toast(n?'Copied '+n+' day(s) from last week':'Last week has no plan to copy');refresh()},
- tour:()=>{W=0;showIntro()},
- updcheck:()=>{toast('Checking…');checkUpdate(true)},updshow:()=>openSheet(updateSheet),
- upddl:()=>{if(updAvail())location.href=S.upd.url},
- updskip:()=>{S.updSkip=S.upd.code;save();closeSheet()},
- iskip:()=>endIntro(false),
- iback:()=>{W=Math.max(0,W-1);showIntro()},
- inext:()=>{const m=S.members[0];
-  if(W===1){m.name=$('#wn').value.trim()||'Me';S.city=$('#wc').value;const n=Math.min(12,Math.max(1,+$('#wp').value||1)),diet=$('#wdi').value;
-   while(S.members.length<n)S.members.push(Object.assign({},m,{id:Date.now()+S.members.length,name:'Person '+(S.members.length+1),allergies:[],kcal:0,protein:0}));S.members.length=n;S.members.forEach(x=>x.diet=diet)}
-  else if(W===2)Object.assign(m,{age:+$('#ma').value||30,sex:$('#ms').value,wt:+$('#mw').value||65,ht:+$('#mh').value||165,act:+$('#mact').value,goal:$('#mg').value});
-  else if(W===3){S.tpl=(document.querySelector('input[name=wtpl]:checked')||{}).value||S.tpl;S.goal=$('#wg').value;S.tier=$('#wt').value}
-  else if(W===4){endIntro(true);return}
-  W++;save();showIntro()}
-});
-const TABS=[['home','home','Home',vHome],['cal','cal','Plan',vCal],['gro','basket','Grocery',vGro],['spend','rupee','Spend',vSpend],['more','more','More',vMore]];
-const SUB={lib:['Dishes and ingredients',vLib],set:['Settings',vSet]};
-const TTL={home:'ThaliPlan',cal:'Meal plan',gro:'Grocery list',spend:'Grocery spend',more:'More'};
-function renderTab(){const k=tab(),sub=SUB[k],t=TABS.find(x=>x[0]===k)||(sub?TABS[4]:TABS[0]);
- $('main').innerHTML=(sub?sub[1]:t[3])();
- $('nav').innerHTML=TABS.map(x=>`<a data-a="tab" data-v="${x[0]}" class="${x===t?'on':''}">${ic(x[1])}${x[2]}</a>`).join('');
- $('#hdr').innerHTML=sub?`<button class="back" data-a="hback" aria-label="Back">${ic('back')}</button><h1>${sub[0]}</h1>`:`<h1>${TTL[t[0]]}</h1>${t[0]==='home'?`<span class="dt">${fmtD(today())}, ${h(S.city)}</span>`:''}`}
-load();buildData();if(location.hash.endsWith('/s'))location.replace('#'+tab());renderTab();if(!S.onb)showIntro();
-if(S.autoUpd!==false&&S.upd?.at!==today())setTimeout(()=>checkUpdate(false),1500);
+// ---------- dish page
+function dishSheet(id){return()=>{const d=DISH[id];if(!d)return sheet('Dish','<p class="mut">This dish no longer exists.</p>');const a=avail(d,pd(today()).getMonth()+1,zone()),r=S.ratings[id]||0,th=['paneer','chicken','fish','egg','dal','mutton'].find(t=>d.tags.includes(t))||(d.tags.includes('vrat')?'vrat':'any');
+ const slots={B:'Breakfast',L:'Lunch',D:'Dinner',S:'Snack',F:'Fruit'};
+ return sheet('',`<div class="dhero th th-${th}"><div class="da">${ART.dish(d)}</div><h2>${h(d.name)}</h2><div class="chips" style="justify-content:center">${[...d.slots].filter(x=>slots[x]).map(x=>`<span class="chip n">${slots[x]}</span>`).join('')}${d.tags.includes('vrat')?'<span class="chip y">Vrat-friendly</span>':''}${d.tags.includes('light')?'<span class="chip">Light</span>':''}${d.z.map(z=>`<span class="chip n">${ZONE_NAME[z]} India</span>`).join('')}${a?`<span class="chip r">${a==='season'?'Out of season now':'Hard to find in '+h(S.city)}</span>`:''}${d.x?'<span class="chip y">Premium</span>':''}</div></div>
+ <div class="stats"><div><b>${Math.round(d.k)}</b><span>kcal</span></div><div><b>${Math.round(d.p)} g</b><span>protein</span></div><div><b>${Math.round(d.c)} g</b><span>carbs</span></div><div><b>${Math.round(d.f)} g</b><span>fat</span></div></div>
+ <div class="rate"><button class="opt${r===1?' on':''}" data-a="rate" data-id="${id}" data-v="1">${ic('heart','s')}Love it</button><button class="opt${r===-1?' on':''}" data-a="rate" data-id="${id}" data-v="-1">Less often</button><button class="opt${r===-2?' on':''}" data-a="rate" data-id="${id}" data-v="-2">${ic('ban','s')}Never</button></div>
+ <button class="btn p w" data-a="addto" data-id="${id}" style="margin-bottom:12px">${ic('plus')}Add to a meal</button>
+ <div class="card"><h3>Ingredients per serving</h3><div class="mut" style="margin:-4px 0 6px">About ${rs(d.cost)} per serving. Tap an ingredient to skip it.</div>${d.ing.map(([i,g])=>`<div class="li gr" data-a="ingpop" data-id="${i}">${gi(i)}<div class="n"><b>${h(iname(ING[i]))}</b></div><span class="mut">${g} g</span></div>`).join('')}</div>
+ ${d.custom?`<button class="btn d w" data-a="deldish" data-id="${id}">Delete this dish</button>`:''}`)}}
+function addToPop(id){return()=>{const d=DISH[id],m=monday(today()),days=[...Array(14)].map((_,i)=>addD(m,i)).filter(x=>x>=today()&&!OFF.includes(dayType(x)));const sel=S.ui.addd&&days.includes(S.ui.addd)?S.ui.addd:days[0];
+ const K={breakfast:'B',lunch:'L',dinner:'D',snack:'S',fruit:'F',shake:'K'},slots=tplOf(sel).slots.filter(s=>s.kind==='shake'?d.role==='K':s.kind==='fruit'?d.role==='F':d.slots.includes(K[s.kind]));
+ return pop('Add '+d.name,`<label class="f" style="margin-top:0">Day</label><div class="hs">${days.map(x=>`<button class="opt${x===sel?' on':''}" data-a="adddday" data-v="${x}">${WD[wd(x)]} ${pd(x).getDate()}</button>`).join('')}</div>
+ <label class="f">Meal</label>${slots.length?slots.map(s=>{const cur=S.days[sel]?.meals?.[s.id];return`<button class="act" data-a="addhere" data-id="${id}" data-d="${sel}" data-s="${s.id}"><span class="ib">${ic('plus')}</span><span>${h(s.name)}<small>${cur&&mealText(cur)?'Replaces: '+h(mealText(cur)):'Empty'}</small></span></button>`}).join(''):'<p class="mut">This dish doesn\'t fit any meal on that day.</p>'}`)}}
+const planWeek=()=>{const m=monday(S.ui.cur||today());return m<monday(today())?monday(today()):m};
+function ingPop(id){return()=>{const i=ING[id];if(!i)return pop('Ingredient','');const m=planWeek(),w=S.weeks[m]||{},sk=(w.excl||[]).includes(id),us=(w.use||[]).includes(id),nv=S.dislikes.includes(id);
+ return pop(iname(i),`<div class="row" style="margin-bottom:6px">${gi(id).replace('class="gi"','class="gi" style="width:52px;height:52px;border-radius:16px;background:var(--surf2);display:flex;align-items:center;justify-content:center"')}<div class="sp mut">${CATS[i.cat]}. ${i.k} kcal and ${i.p} g protein per 100 g. About ₹${i.price} a kg.${i.se.length?' In season: '+i.se.map(x=>MON[x-1]).join(', ')+'.':''}</div></div>
+ <button class="act" data-a="wkexcl" data-id="${id}"><span class="ib" style="background:#fbe1e7;color:var(--beet)">${ic('ban')}</span><span>${sk?'Use it again this week':'Skip it this week'}<small>${fmtR(m,addD(m,6))}. Planned meals using it are replaced.</small></span></button>
+ <button class="act" data-a="wkuse" data-id="${id}"><span class="ib">${ic('leaf')}</span><span>${us?'Stop prioritising it':'Use it up this week'}<small>Used the next time you make a menu</small></span></button>
+ <button class="act" data-a="never" data-id="${id}"><span class="ib" style="background:#fbe1e7;color:var(--beet)">${ic('x')}</span><span>${nv?'Allow it again':'Never use it'}<small>Applies to every week</small></span></button>`)}}
+
+// ---------- plan your week (wizard)
+let WZ=null;
+function wzInit(f,t,keep){const td=today();if(!f){const nm=addD(monday(td),7);f=wd(td)>=4&&!weekPlanned(nm)?nm:td}if(f<td)f=td;if(!t||t<f)t=addD(monday(f),6);
+ const w=S.weeks[monday(f)]||{},days=[];for(let d=f;d<=t;d=addD(d,1))days.push(d);
+ WZ={f,t,days,type:{},theme:{},excl:[...(w.excl||[])],use:[...(w.use||[])],must:[...(w.must||[])],hc:w.hc||S.members.length,tier:S.tier,goal:S.goal,variety:S.variety||2,wknd:S.wkndUp,tpl:w.tpl||'',keep:keep?1:0,usual:0};
+ days.forEach(d=>{WZ.type[d]=dayType(d);WZ.theme[d]=dayTheme(d)})}
+function wzRange(f,t){const o=WZ;wzInit(f,t,o.keep);Object.assign(WZ,{excl:o.excl,use:o.use,must:o.must,hc:o.hc,tier:o.tier,goal:o.goal,variety:o.variety,wknd:o.wknd,tpl:o.tpl})}
+const wzK=d=>WZ.type[d]!=='normal'?WZ.type[d]:(WZ.theme[d]||'any');
+function wizard(){const W=WZ,nm=addD(monday(today()),7),thisM=monday(today()),anyPlanned=W.days.some(planned);
+ const chips=(arr,kind)=>arr.map(i=>`<span class="tag ${kind==='wx'?'x':'u'}">${h((kind==='wm'?DISH[i]:ING[i])?.name||i)}<button data-a="wzrm" data-k="${kind}" data-id="${i}" aria-label="Remove">${ic('x','s')}</button></span>`).join('');
+ const combo=(kind,ph)=>`<div class="combo"><input placeholder="${ph}" data-combo="${kind==='wm'?'dish':'ing'}" data-to="${kind}"><div class="cl"></div></div>`;
+ const sugg=['mushroom','brinjal','karela','paneer','prawn','mutton','cauliflower','lauki'].filter(i=>ING[i]&&!W.excl.includes(i)&&!S.dislikes.includes(i));
+ const rng=(f,t,l)=>`<button class="opt${W.f===f&&W.t===t?' on':''}" data-a="wzrange" data-f="${f}" data-t="${t}">${l}</button>`;
+ return sheet('Plan your week',`<div class="wz">
+ <div class="card"><div class="stepn">Which days</div><div class="hs" style="margin-bottom:6px">${today()<=addD(thisM,6)?rng(today(),addD(thisM,6),'Rest of this week'):''}${rng(nm,addD(nm,6),'Next week')}${rng(nm,addD(nm,13),'Next two weeks')}</div>
+ <div class="g2"><div><label class="f">From</label><input type="date" value="${W.f}" min="${today()}" data-c="wzf"></div><div><label class="f">To</label><input type="date" value="${W.t}" min="${W.f}" data-c="wzt"></div></div></div>
+ <div class="card"><div class="stepn">Your days</div><div class="mut" style="margin-bottom:10px">Tap a day to mark vrat, cheat or eating out, or to change its theme.</div>
+ <div class="dtiles">${W.days.map(d=>{const k=wzK(d),ty=W.type[d];return`<button class="dt th th-${k}" data-a="wzday" data-d="${d}">${ART.glyph(k)}<b>${WD[wd(d)]} ${pd(d).getDate()}</b><span>${ty!=='normal'?TYPES.find(x=>x[0]===ty)[1]:W.theme[d]?THEMES.find(x=>x[0]===W.theme[d])[1]:'Any'}</span></button>`}).join('')}</div>
+ <label class="tg"><input type="checkbox" data-c="vratSkipLunch"${S.vratSkipLunch?' checked':''}><span>No lunch on vrat days</span></label>
+ <label class="tg" style="padding-top:0"><input type="checkbox" data-c="nvThemeOnly"${S.nvThemeOnly?' checked':''}><span>Non-veg only on chicken, seafood and mutton days</span></label>
+ <label class="tg" style="padding-top:0"><input type="checkbox" data-c="wzusual"${W.usual?' checked':''}><span>Make these themes my usual week</span></label></div>
+ <div class="card"><div class="stepn">Skip this week</div><div class="mut" style="margin-bottom:8px">Too costly, out of stock or not in the mood.</div><div class="chips" style="margin-bottom:8px">${chips(W.excl,'wx')}</div>${combo('wx','Add an ingredient to skip')}
+ ${sugg.length?`<div class="hs" style="margin-top:8px">${sugg.map(i=>`<button class="opt" data-a="wzadd" data-k="wx" data-id="${i}">${ic('plus','s')}${h(ING[i].name.replace(/ \(.*\)/,''))}</button>`).join('')}</div>`:''}
+ ${S.dislikes.length?`<div class="mut" style="margin-top:8px">Always skipped: ${S.dislikes.map(i=>h(ING[i]?.name||i)).join(', ')}. <button class="link" data-a="go" data-v="kitchen">Change</button></div>`:''}</div>
+ <div class="card"><div class="stepn">Use up from your kitchen</div><div class="mut" style="margin-bottom:8px">Dishes with these come up more often.</div><div class="chips" style="margin-bottom:8px">${chips(W.use,'wu')}</div>${combo('wu','Add something you already have')}</div>
+ <div class="card"><div class="stepn">Dishes you want this week</div><div class="chips" style="margin-bottom:8px">${chips(W.must,'wm')}</div>${combo('wm','Search a dish, e.g. rajma')}</div>
+ <div class="card"><div class="stepn">How you want to eat</div><div class="goals">${GOALS.map(([v,l,s])=>`<button class="goal${W.goal===v?' on':''}" data-a="wzset" data-k="goal" data-v="${v}"><b>${l}</b><span>${s}</span></button>`).join('')}</div>
+ <label class="f">Budget</label><div class="goals">${TIERS.map(([v,l,s])=>`<button class="goal${W.tier===v?' on':''}" data-a="wzset" data-k="tier" data-v="${v}"><b>${l}</b><span>${s}</span></button>`).join('')}</div>
+ <label class="tg"><input type="checkbox" data-c="wzwknd"${W.wknd?' checked':''}><span>Weekend special: one budget level up on Saturday and Sunday</span></label>
+ <label class="f" style="margin-top:4px">New dishes</label><div class="seg">${[[1,'Familiar'],[2,'A few new'],[3,'Lots of new']].map(([v,l])=>`<button class="${W.variety==v?'on':''}" data-a="wzset" data-k="variety" data-v="${v}">${l}</button>`).join('')}</div></div>
+ <div class="card"><div class="stepn">Kitchen</div><div class="row"><span class="sp">Cooking for</span><span class="stp"><button data-a="wzhc" data-n="-1" aria-label="Fewer">−</button><b>${W.hc}</b><button data-a="wzhc" data-n="1" aria-label="More">+</button></span></div>
+ <label class="f">Meals each day</label><select data-c="wztpl">${opts([['','My usual routine'],...S.templates.map(t=>[t.id,t.name])],W.tpl)}</select>
+ ${anyPlanned?`<label class="tg"><input type="checkbox" data-c="wzkeep"${W.keep?' checked':''}><span>Keep meals already planned and only fill the gaps</span></label>`:''}</div>
+ <button class="btn p big w" data-a="wzgo">${ic('spark')}Create my menu</button><div class="mut" style="text-align:center;margin-top:8px">${W.days.length} days for ${W.hc} ${W.hc>1?'people':'person'}. Kept meals are never changed.</div></div>`)}
+function wzDayPop(d){return()=>{const ty=WZ.type[d],th=WZ.theme[d];return pop(`${WDL[wd(d)]} ${pd(d).getDate()} ${MON[pd(d).getMonth()]}`,`<label class="f" style="margin-top:0">Type of day</label><div class="chips">${TYPES.map(([v,l])=>`<button class="opt${ty===v?' on':''}" data-a="wzdtype" data-d="${d}" data-v="${v}">${ART.glyph(v)}${l}</button>`).join('')}</div>
+ <label class="f">Theme</label><div class="chips">${THEMES.map(([v,l])=>`<button class="opt${th===v?' on':''}" data-a="wzdtheme" data-d="${d}" data-v="${v}">${ART.glyph(v||'any')}${l}</button>`).join('')}</div>
+ <button class="btn p w" style="margin-top:16px" data-a="close">Done</button>`)}}
+function cooking(){const el=document.createElement('div');el.className='cooking';el.innerHTML=`<svg class="pot" viewBox="0 0 160 140" aria-hidden="true"><g class="st" stroke="rgba(255,255,255,.8)" stroke-width="5" fill="none" stroke-linecap="round"><path d="M55 40q-8-12 0-24"/><path d="M80 36q-8-12 0-24"/><path d="M105 40q-8-12 0-24"/></g><rect x="22" y="56" width="116" height="62" rx="20" fill="#c9d1d6"/><rect x="10" y="50" width="140" height="14" rx="7" fill="#e7ecef"/><rect x="30" y="70" width="40" height="8" rx="4" fill="#fff" opacity=".6"/></svg><div>Cooking up your menu</div>`;document.body.appendChild(el);return el}

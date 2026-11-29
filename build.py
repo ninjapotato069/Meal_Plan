@@ -8,14 +8,14 @@ css = ("@font-face{font-family:'Baloo 2';font-weight:400 800;font-display:swap;"
 ver = json.loads((root / 'release' / 'version.json').read_text())
 yml = root / 'android' / 'apktool.yml'
 yml.write_text(re.sub(r"versionName: .*", f"versionName: '{ver['version']}'", re.sub(r'versionCode: .*', f"versionCode: {ver['code']}", yml.read_text())))
-js = f"const VERSION='{ver['version']}',BUILD={ver['code']};\n" + '\n'.join((src / f).read_text() for f in ('data.js', 'app.js', 'ui.js'))
+js = f"const VERSION='{ver['version']}',BUILD={ver['code']};\n" + '\n'.join((src / f).read_text() for f in ('data.js', 'core.js', 'art.js', 'ui.js', 'ui2.js', 'ui3.js'))
 html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#eef1f2">
+<meta name="theme-color" content="#0c4a29">
 <title>ThaliPlan</title>
 <style>{css}</style></head>
-<body><header id="hdr"></header><main></main><nav></nav><div id="sheet"></div><div id="intro"></div><div id="toast"></div>
+<body><header id="hdr"></header><main id="main"></main><nav id="nav"></nav><div id="ovs"></div><div id="intro"></div><div id="toast" role="status" aria-live="polite"></div>
 <script>{js}</script></body></html>"""
 (root / 'dist').mkdir(exist_ok=True)
 (root / 'dist' / 'index.html').write_text(html, encoding='utf-8')

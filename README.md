@@ -3,26 +3,30 @@
 Offline Android app that plans a household's weekly Indian meals, builds the grocery list and logs grocery spend.
 
 ## What it does
-- **Home**: today's meals as a thali you tap to mark eaten, prep reminders for tomorrow, week strip, month spend, in-season produce
-- **Plan**: week and month calendar; day types (vrat, cheat, eating out, fast, away); generate any date range; swap, lock or hand-pick meals; repeat last week; share the plan
-- **Grocery**: list from the plan scaled by people eating, pantry staples left off, estimated cost, share on WhatsApp, log as an order
-- **Spend**: order log by store, monthly total, budget tracking, 6-month trend
-- **More**: dish and ingredient library with custom entries, pantry, insights (calories, protein, meals eaten, weight), settings, backup export/import, light and dark theme
-- Planner respects city and season (34 cities), diet, allergies, excluded ingredients, weekly themes, meal setups, budget level, portion size and variety
+- **Today**: your next meal drawn as a thali, today's meals to tick off, prep reminders for tomorrow, a nudge to plan next week, month spend, in-season produce
+- **Plan**: week and month views with illustrated meals and day themes (vrat, paneer, chicken, dal, seafood, egg, mutton); swap from several full-meal options, keep or hand-pick meals, undo after big changes; week poster image to share
+- **Plan your week**: one screen for the week's choices: vrat, cheat, eating-out and away days, themes, ingredients to skip this week, things to use up, dishes you want, food style, budget, people eating, meal routine
+- **Grocery**: list from the plan scaled by people eating; per item: search on Blinkit, Zepto, Instamart or BigBasket, mark as already at home, keep in pantry, or skip it and change the meals; share or log as an order
+- **Spend**: order log by store, monthly budget set in place, six-month trend
+- **More**: illustrated dish library with ratings and your own dishes, insights, household, kitchen, routine, backup and updates, light and dark theme
+- Planner respects city and season (34 cities), diet, allergies, skipped ingredients, weekly themes, meal routines, budget level, portion size and variety. Food style and season relax only when nothing else fits; diet, allergies and skipped ingredients never do.
 
-Calorie, protein and price figures are estimates.
+All food art is drawn in code (SVG), so the app stays offline and small. Calorie, protein and price figures are estimates.
 
 ## Layout
 | Path | Contents |
 |---|---|
 | `src/data.js` | Ingredient and dish master data, cities |
-| `src/app.js` | State, planner, calendar, grocery, spend, library, settings |
-| `src/ui.js` | Icons, theme, home, more, pantry, insights, welcome flow, startup |
+| `src/core.js` | State, storage, planner (generator, swaps, weekly options), grocery maths |
+| `src/art.js` | Food illustration engine: dishes, thali meals, day-theme glyphs, ingredient icons |
+| `src/ui.js` | Navigation and overlays, Today, Plan, day view, swap, dish page, Plan your week |
+| `src/ui2.js` | Grocery, Spend, More and settings pages, poster, welcome, update check |
+| `src/ui3.js` | Actions, events, start-up |
 | `src/style.css` | Design tokens and styles |
-| `android/` | WebView shell: manifest, two smali classes, icon |
+| `android/` | WebView shell: manifest, theme, adaptive icon, smali classes (`MainActivity`, `Client`, `Bridge` for sharing and saving images) |
 | `build.py` | Bundles `src/` into one `dist/index.html` |
 | `package.sh` | Builds and signs the APK into `release/` |
-| `release/` | Signed APKs |
+| `release/` | Latest signed APK and `version.json` for the in-app updater |
 
 ## Build
 ```
