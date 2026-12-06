@@ -1,12 +1,12 @@
 {
- "version": "1.3",
- "code": 4,
- "url": "https://github.com/ninjapotato069/Meal_Plan/raw/main/release/ThaliPlan-1.3.apk",
+ "version": "1.4",
+ "code": 5,
+ "url": "https://github.com/ninjapotato069/Meal_Plan/raw/main/release/ThaliPlan-1.4.apk",
  "notes": [
-  "New look: every dish is drawn as food, with a thali view of your next meal",
-  "Plan your week in one place: vrat and cheat days, ingredients to skip, things to use up, dishes you want",
-  "Swap shows several full meal options to pick from",
-  "Grocery items: search on Blinkit or Zepto, mark as already at home, or skip and change the meals",
-  "Week poster image to share, and undo after big changes"
+  "Recipes for every dish: ingredients scaled to how many are eating, step-by-step method and tips",
+  "Recipe for a whole meal: one list of everything you need, and which dish to start first",
+  "Cook mode: one big step at a time, tap a time to start a timer, and the screen stays on",
+  "Add steps to your own dishes, keep notes on any dish, and share a recipe on WhatsApp",
+  "Cooking time on every dish, plus a 20 minutes or less filter"
  ]
 }

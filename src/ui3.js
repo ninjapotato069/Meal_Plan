@@ -31,12 +31,12 @@ const A={
  hc:e=>{const r=S.days[e.d]||(S.days[e.d]={});r.hc=Math.max(1,Math.min(20,headcount(e.d)+ +e.n));refresh()},
  regen:e=>{snap();genDay(e.d);ALT={};refresh();withUndo('New menu for '+WDL[wd(e.d)])},
  clear:e=>{snap();if(S.days[e.d])S.days[e.d].meals={};refresh();withUndo(WDL[wd(e.d)]+' cleared')},
- dish:e=>openFromPop('sheet',dishSheet(e.id)),
+ dish:e=>{S.ui.rserv=e.d?headcount(e.d):S.members.length||1;openFromPop('sheet',dishSheet(e.id))},
  rate:e=>{const v=+e.v;S.ratings[e.id]=S.ratings[e.id]===v?0:v;refresh();toast(!S.ratings[e.id]?'Rating removed':v===1?'It will come up more often':v===-1?'It will come up less often':'It won\'t be suggested again')},
  addto:e=>{S.ui.addd='';openOv('pop',addToPop(e.id))},
  adddday:e=>{S.ui.addd=e.v;refresh()},
  addhere:e=>{snap();const m=meal(e.d,e.s),role=DISH[e.id].role;if('CFKN'.includes(role)||!(m.items||[]).length)m.items=[{d:e.id,q:1}];else{const j=m.items.findIndex(x=>DISH[x.d]?.role===role);if(j>=0)m.items[j]={d:e.id,q:1};else m.items.unshift({d:e.id,q:1})}delete m.note;m.lock=true;m.st='';closeThen(()=>{refresh();withUndo('Added to '+WDL[wd(e.d)])})},
- deldish:e=>{delete S.cdish[e.id];buildData();save();closeThen(refresh)},
+ deldish:e=>{delete S.cdish[e.id];delete S.notes[e.id];buildData();save();closeThen(refresh)},
  ingpop:e=>openOv('pop',ingPop(e.id)),
  wkexcl:e=>{const m=planWeek(),w=wkSet(m),name=ING[e.id].name;w.excl=w.excl||[];if(w.excl.includes(e.id)){w.excl=w.excl.filter(x=>x!==e.id);closeThen(()=>{refresh();toast(name+' is back on the menu this week')})}
   else{snap();w.excl.push(e.id);w.use=(w.use||[]).filter(x=>x!==e.id);const n=replaceIng(e.id,m<today()?today():m,addD(m,6));closeThen(()=>{refresh();withUndo('Skipping '+name+' this week'+(n?'. '+n+' meal'+(n>1?'s':'')+' changed':''))})}},
@@ -107,7 +107,8 @@ const A={
  deling:e=>{delete S.cing[e.id];S.dislikes=S.dislikes.filter(x=>x!==e.id);buildData();save();closeThen(refresh)},
  savedish:()=>{const name=$('#dn').value.trim(),slots=$$('.dsl:checked').map(x=>x.value).join(''),ing=$$('#irows .irow').map(r=>{const i=r.querySelectorAll('input'),n=findIng(i[0].value);return n&&+i[1].value>0?[n.id,+i[1].value]:null}).filter(Boolean);
   if(!name||!slots||!ing.length)return toast('Add a name, when it\'s eaten and at least one ingredient');const id='c-'+slug(name)+'-'+Date.now().toString(36);
-  S.cdish[id]={id,name,slots,role:$('#dr').value,tags:$$('.dtg:checked').map(x=>x.value),z:[],ing};buildData();save();closeThen(()=>{refresh();toast(name+' added. It can now come up in menus')})},
+  const steps=$('#dst').value.split('\n').map(x=>x.trim()).filter(Boolean),time=Math.max(0,Math.round(+$('#dtm').value||0));
+  S.cdish[id]={id,name,slots,role:$('#dr').value,tags:$$('.dtg:checked').map(x=>x.value),z:[],ing};if(steps.length)S.cdish[id].steps=steps;if(time)S.cdish[id].time=time;buildData();save();closeThen(()=>{refresh();toast(name+' added. It can now come up in menus')})},
  member:e=>openOv('sheet',memberSheet(e.id)),
  savemember:e=>{const m={id:+e.id||Date.now(),name:$('#mn').value.trim()||'Person',age:+$('#ma').value||30,sex:$('#ms').value,wt:+$('#mw').value||65,ht:+$('#mh').value||165,act:+$('#mact').value,goal:$('#mg').value,diet:$('#md').value,allergies:$$('.mal:checked').map(x=>x.value),kcal:+$('#mk').value||0,protein:+$('#mp').value||0};
   const i=S.members.findIndex(x=>x.id==m.id);if(i>=0)S.members[i]=m;else S.members.push(m);save();closeThen(()=>{refresh();toast('Saved')})},
@@ -150,6 +151,7 @@ const A={
   inp.value=e.v;box.querySelector('.cl').innerHTML=''},
  cadd:(e,el)=>{const id='c-'+slug(e.v)+'-'+Date.now().toString(36);S.cing[id]={id,name:e.v,cat:13,k:0,p:0,c:0,f:0,price:0,fl:'',custom:1};buildData();save();A.cpick({id,v:e.v},el);toast('Added '+e.v+'. Fill in its details under Dishes and ingredients')}
 };
+Object.assign(A,RA);
 
 // ---------- events
 document.addEventListener('click',ev=>{const el=ev.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(!f)return;if(el.tagName==='A'&&el.hasAttribute('download'))return;ev.preventDefault();f(el.dataset,el)});
@@ -164,9 +166,12 @@ document.addEventListener('change',ev=>{const el=ev.target,c=el.dataset.c;if(!c)
   case'pantry':S.pantry=v?[...S.pantry,el.dataset.id]:S.pantry.filter(x=>x!==el.dataset.id);save();renderMain();return;
   case'rtheme':case'rtpl':{const r=S.rules[el.dataset.i]||(S.rules[el.dataset.i]={});r[c==='rtheme'?'theme':'tpl']=v;break}
   case'theme':S.theme=v;applyTheme();break;
+  case'note':{const t=String(v).trim();if(t)S.notes[el.dataset.id]=t;else delete S.notes[el.dataset.id];save();return}
   default:S[c]=v}
  refresh()});
+let noteT;
 document.addEventListener('input',ev=>{const el=ev.target,i=el.dataset.i;
+ if(el.dataset.c==='note'){S.notes[el.dataset.id]=el.value;clearTimeout(noteT);noteT=setTimeout(save,500);return}
  if(i==='lq'){S.ui.lq=el.value;$('#llist').innerHTML=libList();return}
  if(i==='panq'||i==='pickq'){const q=el.value.toLowerCase();$$((i==='panq'?'#panlist':'#plist')+' [data-n]').forEach(r=>r.style.display=r.dataset.n.includes(q)?'':'none');return}
  const k=el.dataset.combo;if(!k)return;const q=el.value.trim().toLowerCase(),box=el.parentNode.querySelector('.cl'),to=el.dataset.to;if(!q){box.innerHTML='';return}

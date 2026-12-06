@@ -2,7 +2,8 @@
 .super Ljava/lang/Object;
 .source "Bridge.java"
 
-# JavaScript bridge: share text, and save or share PNG images (Android 10+ via MediaStore).
+# JavaScript bridge: share text, save or share PNG images (Android 10+ via MediaStore),
+# keep the screen on in cook mode, and ring and buzz when a cooking timer ends.
 
 .field private a:Landroid/app/Activity;
 
@@ -143,4 +144,47 @@
     move-exception v0
     const-string v1, "err"
     return-object v1
+.end method
+
+.method public keepAwake(Z)Ljava/lang/String;
+    .locals 2
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+    new-instance v0, Lcom/thaliplan/app/Awake;
+    iget-object v1, p0, Lcom/thaliplan/app/Bridge;->a:Landroid/app/Activity;
+    invoke-direct {v0, v1, p1}, Lcom/thaliplan/app/Awake;-><init>(Landroid/app/Activity;Z)V
+    invoke-virtual {v1, v0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+    const-string v0, "ok"
+    return-object v0
+.end method
+
+.method public alert()Ljava/lang/String;
+    .locals 4
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+    :try_start
+    iget-object v0, p0, Lcom/thaliplan/app/Bridge;->a:Landroid/app/Activity;
+    const/4 v1, 0x2
+    invoke-static {v1}, Landroid/media/RingtoneManager;->getDefaultUri(I)Landroid/net/Uri;
+    move-result-object v1
+    invoke-static {v0, v1}, Landroid/media/RingtoneManager;->getRingtone(Landroid/content/Context;Landroid/net/Uri;)Landroid/media/Ringtone;
+    move-result-object v1
+    if-eqz v1, :vib
+    invoke-virtual {v1}, Landroid/media/Ringtone;->play()V
+    :vib
+    const-string v1, "vibrator"
+    invoke-virtual {v0, v1}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+    move-result-object v1
+    check-cast v1, Landroid/os/Vibrator;
+    if-eqz v1, :done
+    const-wide/16 v2, 0x2bc
+    invoke-virtual {v1, v2, v3}, Landroid/os/Vibrator;->vibrate(J)V
+    :done
+    :try_end
+    .catch Ljava/lang/Throwable; {:try_start .. :try_end} :err
+    const-string v0, "ok"
+    return-object v0
+    :err
+    const-string v0, "err"
+    return-object v0
 .end method

@@ -8,7 +8,7 @@ css = ("@font-face{font-family:'Baloo 2';font-weight:400 800;font-display:swap;"
 ver = json.loads((root / 'release' / 'version.json').read_text())
 yml = root / 'android' / 'apktool.yml'
 yml.write_text(re.sub(r"versionName: .*", f"versionName: '{ver['version']}'", re.sub(r'versionCode: .*', f"versionCode: {ver['code']}", yml.read_text())))
-js = f"const VERSION='{ver['version']}',BUILD={ver['code']};\n" + '\n'.join((src / f).read_text() for f in ('data.js', 'core.js', 'art.js', 'ui.js', 'ui2.js', 'ui3.js'))
+js = f"const VERSION='{ver['version']}',BUILD={ver['code']};\n" + '\n'.join((src / f).read_text() for f in ('data.js', 'recipes.js', 'recipes_a.js', 'recipes_b.js', 'core.js', 'art.js', 'ui.js', 'ui2.js', 'ui3.js'))
 html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">

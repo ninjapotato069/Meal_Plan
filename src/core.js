@@ -42,13 +42,13 @@ const DEF=()=>({v:2,city:'Pune',tier:'standard',monthBudget:0,goal:'clean',noRep
   {id:'omad',name:'One meal + fruit',slots:[sl('l','lunch','Main meal','14:00','heavy',2),sl('f','fruit','Fruit','18:00')]}],
  rules:{0:{theme:'vrat'},1:{theme:'paneer'},2:{theme:'chicken'},3:{theme:'dal'},4:{theme:'fish'},5:{theme:''},6:{theme:''}},
  onb:0,pantry:['spice','oil','sugar'],portion:1,wkndUp:false,variety:2,theme:'auto',weights:[],weeks:{},gHave:{},
- days:{},orders:[],ratings:{},cing:{},cdish:{},prices:{},bought:{},ui:{view:'week',cur:today(),lib:'dish'}});
+ days:{},orders:[],ratings:{},notes:{},cing:{},cdish:{},prices:{},bought:{},ui:{view:'week',cur:today(),lib:'dish'}});
 let S,ING={},DISH={};
 function load(){let raw=null;try{raw=JSON.parse(localStorage.getItem('thali.v1')||'null')}catch(e){}
  S=Object.assign(DEF(),raw||{});if(raw&&raw.onb===undefined)S.onb=1;
  if(raw&&!raw.monthBudget&&raw.weeklyBudget>0)S.monthBudget=Math.round(raw.weeklyBudget*30.4/7/100)*100;
  const ift=S.templates.find(t=>t.id==='if2');if(ift&&!ift.fast)ift.fast=['22:00','12:00'];
- S.ui=Object.assign(DEF().ui,S.ui||{});S.ui.cur=today();S.weeks=S.weeks||{};S.gHave=S.gHave||{}}
+ S.ui=Object.assign(DEF().ui,S.ui||{});S.ui.cur=today();S.weeks=S.weeks||{};S.gHave=S.gHave||{};S.notes=S.notes||{}}
 function save(){try{localStorage.setItem('thali.v1',JSON.stringify(S))}catch(e){toast('Could not save on this phone')}}
 
 // ---------- data build
@@ -61,6 +61,7 @@ function buildData(){
  DISH_RAW.trim().split('\n').forEach(l=>{const a=l.split('|');addDish({id:slug(a[0]),name:a[0],slots:a[1].replace(/,/g,''),role:a[2],tags:a[3]?a[3].split(','):[],z:a[4]?a[4].split(','):[],ing:a[5].split(',').map(x=>{const[i,g]=x.split(':');return[i,+g]})})});
  Object.values(ING).filter(i=>i.cat===8).forEach(i=>addDish({id:'fruit-'+i.id,name:i.name,slots:'FS',role:'F',tags:['light','vrat'],z:[],ing:[[i.id,FRUIT_PORTION[i.id]||150]]}));
  Object.values(S.cdish).forEach(d=>addDish(Object.assign({custom:1},d)));
+ attachRecipes();
  if(typeof ART!=='undefined')ART.reset()}
 function addDish(d){let k=0,p=0,c=0,f=0,cost=0,fl='';d.ing=d.ing.filter(([i])=>ING[i]);
  d.ing.forEach(([i,g])=>{const n=ING[i];k+=n.k*g/100;p+=n.p*g/100;c+=n.c*g/100;f+=n.f*g/100;cost+=n.price*g/1000;fl+=n.fl});
