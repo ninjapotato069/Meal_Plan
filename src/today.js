@@ -38,7 +38,8 @@ function vHome(){const d=today(),type=dayType(d),rec=S.days[d]||{},off=OFF.inclu
 const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 // the reel: side plates sit back and turn towards the middle as they arrive
 function mountReel(){const r=$('#reel');if(!r)return;const it=[...r.children],W=it[0].offsetWidth||284;let raf=0;
- const paint=()=>{raf=0;const c=r.scrollLeft/W;it.forEach((e,i)=>{const o=Math.max(-1.3,Math.min(1.3,i-c)),a=Math.min(1,Math.abs(o));e.firstElementChild.style.transform=`translate3d(${(-o*30).toFixed(1)}px,${(a*14).toFixed(1)}px,0) rotate(${(o*75).toFixed(1)}deg) scale(${(1-a*.34).toFixed(3)})`;const dn=e.querySelector('.done');if(dn)dn.style.transform=`rotate(${(-o*75).toFixed(1)}deg)`});
+ const paint=()=>{raf=0;if(!r.isConnected)return; // a second redraw in the same frame leaves this reel behind, at zero
+  const c=r.scrollLeft/W;it.forEach((e,i)=>{const o=Math.max(-1.3,Math.min(1.3,i-c)),a=Math.min(1,Math.abs(o));e.firstElementChild.style.transform=`translate3d(${(-o*30).toFixed(1)}px,${(a*14).toFixed(1)}px,0) rotate(${(o*75).toFixed(1)}deg) scale(${(1-a*.34).toFixed(3)})`;const dn=e.querySelector('.done');if(dn)dn.style.transform=`rotate(${(-o*75).toFixed(1)}deg)`});
   const i=Math.max(0,Math.min(it.length-1,Math.round(c)));if(i!==REEL.i&&!r.lock){REEL.i=i;$('#now').innerHTML=nowCard(i);$('#rtabs').innerHTML=reelTabs()}};
  r.lock=1;r.scrollLeft=REEL.i*W;paint();requestAnimationFrame(()=>{r.scrollLeft=REEL.i*W;paint();r.lock=0});
  r.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(paint)},{passive:true})}
