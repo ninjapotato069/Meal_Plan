@@ -294,7 +294,13 @@ function guess(d){const has=i=>d.ing.some(x=>x[0]===i),main=(d.ing.slice().sort(
  if(has('rice')||has('poha')||has('dalia'))return grain('#f3e3b0');
  const vc={potato:'#efc05a',carrot:'#f07f2a',pumpkin:'#f1953a',beetroot:'#9c1e4a',lauki:'#d6e4ab',cauliflower:'#f4edd6'}[main];
  return dry(vc?dk(vc,.08):'#a9b86a',[`cube:${vc||'#8fb04a'}:9:.9`])}
-const look=d=>d.look||(d.look=LOOKS[d.name]||guess(d));
+// a dish pack can borrow a listed dish's artwork by name, or describe its own: "dry #e98a3c cube:#f07f2a:10:.8 pea:#7bb542:8:.6", "bhak #e9dfc8 2 + curd"
+const SIDES={curd:CURD,raita:RAITA,rice:RICE,kadhi:DL.kadhi,dal:DL.dal,salad:SALAD,chutney:GCH},HEXC=/^#[0-9a-f]{6}$/i,own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function drawn(s){const parts=String(s||'').split(' + ').map(t=>{if(own(SIDES,t))return SIDES[t];const[k,c,...r]=t.split(' ');if(!HEXC.test(c||''))return null;
+  const p=r.filter(x=>{const[n,col,q,z='1']=x.split(':');return own(PC,n)&&HEXC.test(col||'')&&+q>0&&+q<=30&&+z>0&&+z<=2}),o=p.length?{p}:{};for(const f of['lemon','cream','butter','tadka','ghee','round'])if(r.includes(f))o[f]=1;if(r.includes('plain'))o.cori=0;
+  return k==='liq'?liq(c,o):k==='dry'?dry(c,p,o):k==='grain'?grain(c,Object.assign({gc:lt(c,.35)},o)):own(FLAT,k)?flat(k,c,Math.min(5,Math.max(1,+r[0]||1))):null});
+ return parts.every(Boolean)?(parts.length>1?combo(...parts):parts[0]):null}
+const look=d=>d.look||(d.look=LOOKS[d.like]||(d.like&&drawn(d.like))||LOOKS[d.name]||guess(d));
 
 // ---- standalone dish art
 function single(lk,rnd){switch(lk.k){
@@ -452,8 +458,8 @@ const IC=(()=>{const mound=(c)=>`<path d="M3 25Q6 12 16 11Q26 12 29 25Z" fill="$
   cocowater:veg.coconut+`<path d="M18 14L26 4" stroke="#f2b705" stroke-width="2.4" stroke-linecap="round"/>`,
   protein:`<rect x="7" y="8" width="18" height="21" rx="3" fill="#2f8a4a"/><rect x="9" y="4" width="14" height="5" rx="1.5" fill="#1e5c32"/><rect x="10" y="14" width="12" height="8" rx="1.5" fill="#fff" opacity=".85"/>`};
  return id=>by[id]||veg[id]||null})();
-function ing(id){const i=ING[id];let inner=IC(id);
- if(!inner){const cat=i?.cat??13,col=['#e3c48c','#e9b03d','#f6f0dd','#f3e3c6','#d9776a','#7aa6b8','#7fae3a','#3f7d34','#f39a1e','#c98b4b','#f6d36a','#d33a2c','#f4eedd','#b9c4c9'][cat]||'#b9c4c9';inner=cat===0||cat===1||cat===9||cat===12?`<path d="M3 25Q6 12 16 11Q26 12 29 25Z" fill="${col}"/>`:`<circle cx="16" cy="17" r="10.5" fill="${col}"/><circle cx="12" cy="13" r="3" fill="#fff" opacity=".35"/>`}
+function ing(id){const i=ING[id];let inner=IC(id)||(i?.ic&&IC(i.ic));
+ if(!inner){const cat=i?.cat??13,col=HEXC.test(i?.ic||'')?i.ic:['#e3c48c','#e9b03d','#f6f0dd','#f3e3c6','#d9776a','#7aa6b8','#7fae3a','#3f7d34','#f39a1e','#c98b4b','#f6d36a','#d33a2c','#f4eedd','#b9c4c9'][cat]||'#b9c4c9';inner=cat===0||cat===1||cat===9||cat===12?`<path d="M3 25Q6 12 16 11Q26 12 29 25Z" fill="${col}"/>`:`<circle cx="16" cy="17" r="10.5" fill="${col}"/><circle cx="12" cy="13" r="3" fill="#fff" opacity=".35"/>`}
  return`<svg class="ico32" viewBox="0 0 32 32" aria-hidden="true">${inner}</svg>`}
 
 return{DEFS,dish,meal,glyph,ing,reset,look,hash,rng,svgSolo:(inner)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${DEFS}${inner}</svg>`,raw:{single,compose,plate,thaliV,katori,FILL,leafV}}})();

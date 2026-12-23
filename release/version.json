@@ -1,12 +1,16 @@
 {
- "version": "1.4",
- "code": 5,
- "url": "https://github.com/ninjapotato069/Meal_Plan/raw/main/release/ThaliPlan-1.4.apk",
+ "version": "2.0",
+ "code": 6,
+ "url": "https://github.com/ninjapotato069/Meal_Plan/raw/main/release/ThaliPlan-2.0.apk",
  "notes": [
-  "Recipes for every dish: ingredients scaled to how many are eating, step-by-step method and tips",
-  "Recipe for a whole meal: one list of everything you need, and which dish to start first",
-  "Cook mode: one big step at a time, tap a time to start a timer, and the screen stays on",
-  "Add steps to your own dishes, keep notes on any dish, and share a recipe on WhatsApp",
-  "Cooking time on every dish, plus a 20 minutes or less filter"
- ]
+  "The app takes its colours from the day's food: twelve pairings, light and dark, or keep one you like",
+  "Masala dabba tracker: seven bowls fill up with calories, protein, water, fruit and veg, movement, sleep and habits",
+  "Log with the time: meals, 130 everyday foods, water, sleep, exercise, weight, habits and notes",
+  "Day, week and month views with charts, streaks and what to fix next",
+  "New menus size portions to your calorie target, so eating the plan fills the tracker",
+  "Reminders for meals, water, prep, weigh-in and planning the week",
+  "Updates install from inside the app, and new dishes arrive on their own, starting with 16 for winter",
+  "Save your log as spreadsheets, back up to a file and share a weekly report"
+ ],
+ "pack": 1
 }

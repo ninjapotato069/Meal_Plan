@@ -6,3 +6,4 @@ tools/*.jar
 *.jks
 __pycache__/
 *.idsig
+android/classes.dex
